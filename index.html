@@ -1,15 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-     <meta charset="UTF-8" />
-     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <title>Ashwini Arumugam | Portfolio</title>
-     <link rel="stylesheet" href="styles.css" />
-    </head>
-    <body>
-        <main>
-            <h1>Ashwini Arumugam</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashwini Arumugam | Portfolio</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // runs before the page is drawn, so content can start hidden
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("animate");
+    }
+    // show everything if a script error occurs
+    window.addEventListener("error", (event) => {
+      if (event.message) document.documentElement.classList.remove("animate");
+    });
+  </script>
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('animate')"></script>
+</head>
+<body>
+        <header>
+        <div class="container bar">
+         <a class="logo" href="index.html" aria-label="AA, Ashwini Arumugam home">AA</a>
+         <nav aria-label="Main">
+         <ul>
+         <li><a href="work.html">Work</a></li>
+         <li><a href="about.html">About</a></li>
+         <li><a href="contact.html">Contact</a></li>
+         <li>
+         <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
+           <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
+         </a>
+         </li>
+         </ul>
+         </nav>
+        </div> 
+        </header>
+        <main class="container">
+            <h1 aria-label="Enterprise Product Designer, Researcher and Engineer">
+            Enterprise Product <span class="swap-word">Designer</span>
+            </h1>
+            <p class="intro">Hi! I'm Ashwini Arumugam,</p>
+            <p class="intro">I’m a design leader and strategist shaping AI products for complex engineering domains, from agent-driven workflows to coded prototypes. I take products from 0-1 and scale them for enterprise, combining product strategy, user research, design systems and hands-on engineering to turn dense technical and <br /> data-heavy workflows into intuitive decision-support tools.</p> 
+            <p class="intro">With experience spanning backend development, product design and coded prototyping, I bring a systems-thinking approach to building products, from early concepts to front-end implementation and enterprise-scale experiences.</p>
+        <section class="work">
+         <h2>Latest work</h2>
+         <ul class="projects">
+          <li>
+             <a href="work.html">
+             <img src="images/ai-platform.png" alt="Exploratory data analysis">
+             <h3>AI Engineering Platform</h3>
+             <span>AI and Agentic platform</span>
+             </a>
+          </li>
+          <li>
+             <a href="work.html">
+             <img src="images/ml-platform.png" alt="product dashboard page">             
+             <h3>Machine Learning Platform</h3>
+             <span>ML Model Deployment &amp; Monitoring</span>
+             </a>
+          </li>
+          <li>
+             <a href="work.html">
+             <img class="fit-whole" src="images/cordant.png" alt="Predictive analysis landing page">             
+             <h3>Industrial Asset Management</h3>
+             <span>Predictive Data for Industrial Customers</span>
+             </a>
+          </li>
+          </ul>
+         </section>
         </main>
+       <footer>
+        <div class="container bar"> 
+          <p>&copy; 2026 Ashwini Arumugam</p>
+          <nav aria-label="Footer">
+          <ul>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+          <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
+           <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
+          </a>
+          </li>
+          </ul>
+          </nav>
+          </div>
+       </footer>
     </body>
 </html>
-
