@@ -1,0 +1,218 @@
+/* Page */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: #000;
+}
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 963px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Text */
+h1 {
+  margin: 0 0 100px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 6vw, 50px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #222;
+}
+
+p {
+  max-width: 830px;
+  margin: 0 0 24px;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+}
+
+/* Header and footer */
+header,
+footer {
+  display: flex;
+  align-items: center;
+  min-height: 100px;
+  color: #222;
+}
+
+header {
+  margin-bottom: 64px;
+  background-color: #f8f8f8;
+}
+
+footer {
+  margin-top: 120px;
+  background-color: #fafafa;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+footer p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Navigation */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: #555;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a[aria-current="page"] {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Logo */
+.logo {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  color: #333;
+  text-decoration: none;
+}
+
+/* Projects */
+.work {
+  margin-top: 54px;
+}
+
+.work h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.projects a {
+  display: block;
+  color: #222;
+  text-decoration: none;
+}
+
+.projects img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f0f0f0;
+}
+
+.projects h3 {
+  margin: 16px 0 4px;
+  font-size: 18px;
+}
+
+.projects span {
+  font-size: 14px;
+  color: #555;
+}
+
+.projects a:hover h3,
+.projects a:focus-visible h3 {
+  text-decoration: underline;
+}
+
+/* Page load sequence */
+.animate header {
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: transform 0.6s ease-out;
+}
+
+.animate.show-header header {
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.animate main h1 {
+  visibility: hidden;
+}
+
+.animate main > p {
+  opacity: 0;
+  transition: opacity 1.2s ease-in;
+}
+
+.animate.show-text main > p {
+  opacity: 1;
+}
+
+.animate .work,
+.animate footer {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.animate.show-rest .work,
+.animate.show-rest footer {
+  visibility: visible;
+  opacity: 1;
+}
+
+.linkedin {
+  display: flex;
+  min-height: 20px;  
+  position: relative;
+  top: -1px;/* keeps a comfortable click area */
+}
+
+.linkedin img {
+  display: block;
+  width: auto;
+  height: 20px;      /* closer to the text height */
+}
+
+.projects img {
+  box-sizing: border-box;  /* keeps the border inside the card width */
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid #ddd;  /* thickness, style, colour */
+  border-radius: 8px;
+  background: #f0f0f0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
