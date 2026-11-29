@@ -2,9 +2,9 @@ const page = document.documentElement;
 const word = document.querySelector(".swap-word");
 
 // swapping words: the three lists must be in the same order
-const words = ["Designer", "Researcher", "Engineer"];
-const holdTimes = [2000, 1000, 1000]; // how long each word stays
-const colors = ["#000000", "#525252", "#767676"];
+const words = ["Designer", "Researcher", "Engineer", "Leader"];
+const holdTimes = [2000, 1000, 1000, 1000]; // how long each word stays
+const colors = ["#000000", "#525252", "#767676", "#551A8B"];
 // pauses for a number of milliseconds
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
