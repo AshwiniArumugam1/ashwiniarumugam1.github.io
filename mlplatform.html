@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Learning Platform | Ashwini Arumugam</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mlplatform.css" />
+  <script src="mlplatform.js" defer></script>
+</head>
+<body class="page-mlplatform">
+  <header>
+    <div class="container bar">
+      <a class="logo" href="index.html" aria-label="AA, Ashwini Arumugam home">AA</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="work.html" aria-current="page">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
+              <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="case-intro">
+      <p class="client">Seldon</p>
+      <h1>Machine Learning Model Serving, Monitoring and Management</h1>
+    </div>
+
+    <div class="layout">
+      <div class="content">
+      <section id="need">
+        <h2>Discovering the need</h2>
+        <p>Seldon’s platform serves Data Scientists and MLOps Engineers. Both groups interact with various touchpoints and interfaces as they serve, manage machine learning models, but these interactions were fragmented, leading to inefficiencies and hindering feature adoption.</p>
+        <p>My task was to unify the experience to streamline workflows, improve adoption efficiency, and enhance user satisfaction.</p>
+      </section>
+
+      <section id="approach">
+        <h2>Approach</h2>
+        <dl class="approach">
+          <div>
+            <dt>Discovery</dt>
+            <dd>Competitor analysis, Heuristic analysis, Stakeholder interviews and Customer research</dd>
+          </div>
+          <div>
+            <dt>Ideation</dt>
+            <dd>Design thinking workshop, Feature prioritisation, User journey map, Brainstorming, Personas, User flows, Design plan</dd>
+          </div>
+          <div>
+            <dt>Design</dt>
+            <dd>Collaborative iteration, Low fidelity wireframes, Design system, High fidelity designs</dd>
+          </div>
+          <div>
+            <dt>Test</dt>
+            <dd>Design critique sessions, Design implementation, Design audit, Usability testing, Mixpanel</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="research">
+        <h2>Empathise &amp; define</h2>
+        <p>Market and User Research</p>
+        <h3>Competitor Study</h3>
+        <p>Conducted a competitor analysis to benchmark features and key areas like navigation patterns and information architecture, to identify market trends and opportunities where Seldon could differentiate.</p>
+        <figure>
+          <div class="gallery">
+            <img src="images/mlplatform/21bc6c_e7378cf79f864dcfa6e0423846edc802.png" alt="Arize ML user flow diagram" width="1600" height="893" loading="lazy">
+          </div>
+          <figcaption>Arize ML</figcaption>
+        </figure>
+
+        <div class="pros-cons">
+          <div>
+            <h4>Arize pros</h4>
+            <ul>
+              <li>High level overview of all the models and the performance indicators of them</li>
+              <li>Varied KPIs are recorded in detail and shown to the user</li>
+              <li>Flexibility in choosing between different datasets - prod, training, evaluation</li>
+              <li>User defined threshold interface</li>
+              <li>Detailed drift analysis at model and feature level</li>
+              <li>Customizable dashboard with predefined widgets</li>
+              <li>More user control with interactive, shareable and customizable UI</li>
+              <li>Model comparison feature</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Arize cons</h4>
+            <ul>
+              <li>Doesn’t focus on alerts on the models</li>
+              <li>This high-level dashboard lacks any visuals, which limits the amount of information it can provide users to make informed decisions</li>
+              <li>There are too many tabs on the model detail page, and the information is dispersed.</li>
+              <li>Arize relies heavily on drift analysis to predict model performance</li>
+              <li>Visualisations on the dashboard widget are restricted to bar charts</li>
+              <li>Explainability is limited to feature importance chart</li>
+            </ul>
+          </div>
+        </div>
+        <figure>
+          <div class="gallery">
+            <img src="images/mlplatform/21bc6c_83351e194f264c75beeeb621b2efe092.png" alt="Fiddler AI user flow diagram" width="1600" height="1152" loading="lazy">
+          </div>
+          <figcaption>Fiddler AI</figcaption>
+        </figure>
+
+        <div class="pros-cons">
+          <div>
+            <h4>Fiddler pros</h4>
+            <ul>
+              <li>Custom dashboard to proactively monitor priority indicators</li>
+              <li>Custom time range selection</li>
+              <li>Data drift visualisation includes filter and search interaction capabilities</li>
+              <li>Customize alerts - Update or set new alerts to receive notifications on priority issues</li>
+              <li>Monitor and analyse models for different metrics - Accuracy, Precision, Recall, F1 Score, fpr, tpr</li>
+              <li>Explain data using different explainability types including custom types</li>
+              <li>Use of local and global explanation types in XAI to gain insights into how an ML model behaves and makes predictions.</li>
+              <li>Feature importance and attribution on the models to understand the factors influencing model predictions</li>
+              <li>Share explanation with other scientists</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Fiddler cons</h4>
+            <ul>
+              <li>Monitoring data is distributed across different tabs - Home, Projects, Custom Dashboard</li>
+              <li>Overview of all model performance has limited data and no interaction points</li>
+              <li>Nested navigation forcing users to remember previous clicks</li>
+            </ul>
+          </div>
+        </div>
+        <figure>
+          <div class="gallery verta">
+            <img src="images/mlplatform/21bc6c_9a40ef71a0b54351a93dd2cafa290431.png" alt="Verta user flow diagram" width="1600" height="2174" loading="lazy">
+            <img src="images/mlplatform/21bc6c_b571fb705ad1465d9e5a3e4efc78c05d.png" alt="Verta product screens" width="1600" height="2651" loading="lazy">
+          </div>
+          <figcaption>Verta</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery vertex">
+            <img src="images/mlplatform/21bc6c_f88eeedb1e9f4b13a4cd0172240db9bc.png" alt="Vertex AI user flow diagram" width="1600" height="1798" loading="lazy">
+            <img src="images/mlplatform/21bc6c_8ee31293dda54062ba224c5d0bf1784d.png" alt="Vertex AI product screens" width="1600" height="1798" loading="lazy">
+          </div>
+          <figcaption>Vertex AI</figcaption>
+        </figure>
+        <h3>Heuristic Evaluation</h3>
+        <p>Assessed UI against established usability principles to uncover usability issues and provide actionable recommendations to enhance user experience</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_abc15c2d5a7a4524841c978f5b1c6347.png" alt="Heuristic evaluation" width="1600" height="2002" loading="lazy">
+          </div>
+        </figure>
+        <h3>Customer Research</h3>
+        <ul>
+          <li>Led a generative research study to identify diverse customer use cases and uncover opportunities.</li>
+          <li>Performed usability testing on existing workflows to uncover pain points and opportunities for improvement, informing the redesign strategy.</li>
+        </ul>
+        <figure>
+          <div class="gallery cols-2 interview">
+            <img src="images/mlplatform/21bc6c_4ce7a2cf330c482d9f9961372ce45f96.png" alt="User interview guide, image 1 of 3" width="1370" height="1808" loading="lazy">
+            <img src="images/mlplatform/21bc6c_063245e9f6a74f6b95587f7a542c1acb.png" alt="User interview guide, image 2 of 3" width="1600" height="1032" loading="lazy">
+            <img src="images/mlplatform/21bc6c_c336ce783f3e4bf392be6cba47537411.png" alt="User interview guide, image 3 of 3" width="1600" height="1033" loading="lazy">
+          </div>
+          <figcaption>User Interview Guide</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery synthesis">
+            <img src="images/mlplatform/21bc6c_ab2e2242926143319c668ee7b42cca44.png" alt="Research synthesis, image 1 of 3" width="1600" height="2404" loading="lazy">
+            <img src="images/mlplatform/21bc6c_0367dbd39b5640f493c8ad4961843e04.png" alt="Research synthesis, image 2 of 3" width="1600" height="2404" loading="lazy">
+            <img src="images/mlplatform/21bc6c_2d0483ff6c3841f69210bec4c8fb099f.png" alt="Research synthesis, image 3 of 3" width="1560" height="5932" loading="lazy">
+          </div>
+          <figcaption>Research Synthesis</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-3">
+            <img src="images/mlplatform/21bc6c_4086dbc89f9b4656a7076d193943ca70.png" alt="Research insights, image 1 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_a5af9b2baa6b4fd9b4bafe1bc877254f.png" alt="Research insights, image 2 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_67f95a4abe404841876ab5a3bf6df4c6.png" alt="Research insights, image 3 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_d14d8672a76647d6bcff92e4f99c9a16.png" alt="Research insights, image 4 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_b38cea7bd8354a7ebc3ae9df0d398a40.png" alt="Research insights, image 5 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_ecfc14ef276f464bbc06e9d433908d62.png" alt="Research insights, image 6 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_b1e643d83a3e4febba36ba2761bda83e.png" alt="Research insights, image 7 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_a704af3b612f472298a5a7c671923527.png" alt="Research insights, image 8 of 9" width="1600" height="900" loading="lazy">
+            <img src="images/mlplatform/21bc6c_a3f363f230f94bcf8f0cdf5ae8380803.png" alt="Research insights, image 9 of 9" width="1600" height="900" loading="lazy">
+          </div>
+          <figcaption>Research Insights</figcaption>
+        </figure>
+        <h3>Research Findings</h3>
+        <h4>Competitor study</h4>
+        <ul>
+          <li>Seldon's key differentiator lies in model serving, allowing users to deploy multiple models in a serverless architecture with features like scale-to-zero and cloud-agnostic flexibility for diverse environments.</li>
+        </ul>
+        <h4>Customer research</h4>
+        <ul>
+          <li>The UI presented an overly long list of form fields</li>
+          <li>Deploying custom models was confusing and frustrating for users</li>
+          <li>Challenging to identify, interpret, and resolve errors</li>
+        </ul>
+        <h4>Heuristic evaluation</h4>
+        <ul>
+          <li>Establishing a scalable design system was essential to ensure a consistent and cohesive user experience across the platform while supporting future growth and adaptability.</li>
+        </ul>
+      </section>
+
+      <section id="ideate">
+        <h2>Ideate</h2>
+        <p>Idea Brainstorming</p>
+        <h3>Design Thinking Workshop</h3>
+        <ul>
+          <li>Collaborated with cross-functional teams, including pre-sales, customer success, product, and technology, to align on enterprise product's goals and strategies.</li>
+          <li>Worked closely with the VP of Product and Product Managers to establish a comprehensive product design strategy, including: Drafting the product roadmap, Conducting impact vs. effort analysis, Optimising user journeys to ensure an intuitive and efficient user experience.</li>
+        </ul>
+        <figure>
+          <div class="gallery roadmap">
+            <img src="images/mlplatform/21bc6c_28e0e7d97a6f4171bcdbb0757eaae49d.png" alt="Product roadmap strategy, image 1 of 2" width="1600" height="11889" loading="lazy">
+            <img src="images/mlplatform/21bc6c_f948b0e85096430382d98e21b2362f92.png" alt="Product roadmap strategy, image 2 of 2" width="1600" height="11131" loading="lazy">
+          </div>
+          <figcaption>Product Roadmap Strategy</figcaption>
+        </figure>
+      </section>
+
+      <section id="strategy">
+        <h2>Enterprise Platform Redesign Strategy</h2>
+        <h4>Business vision</h4>
+        <p>Enhance adoption and usage of Enterprise Platform. Redesign the primary workflows and revamp the visual design to drive growth.</p>
+        <h4>Project goal</h4>
+        <ul>
+          <li>Redesign the enterprise platform to simplify complex workflows to improve overall usability for both MLOps Engineers and Data Scientists</li>
+          <li>Create new scalable design system to ensure consistent experience</li>
+        </ul>
+        <h4>Project KPIs</h4>
+        <ul>
+          <li>Improve adoption of the platform to deploy models in production, reducing dependency on the platform SDK</li>
+          <li>Reduce the support tickets raised for deployment and error handling in the UI</li>
+          <li>Improving user experience and visual standards.</li>
+        </ul>
+      </section>
+
+      <section id="users">
+        <h2>Uncovering user needs and fuelling collaboration</h2>
+        <p>I created user personas and task flows to give our team a deep understanding of who our users are and what they need to achieve. This shared knowledge empowers cross-functional teams to build solutions that users love.</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_556136380ef548509bc5c4aa2e7335a2.png" alt="User personas, image 1 of 2" width="1600" height="931" loading="lazy">
+            <img src="images/mlplatform/21bc6c_ad397925c5884b808ed187a57a962fed.png" alt="User personas, image 2 of 2" width="1600" height="903" loading="lazy">
+          </div>
+          <figcaption>Personas</figcaption>
+        </figure>
+        <div class="compare">
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_dabfcebbc54040459b7dd3ac76f57b67.png" alt="User flows" width="1600" height="1807" loading="lazy">
+          </div>
+          <figcaption>User Flows</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_6b5fb0064b0541d1968d24d2b8dd44c5.png" alt="Deployment task flow" width="1600" height="1183" loading="lazy">
+          </div>
+          <figcaption>Deployment Taskflow</figcaption>
+        </figure>
+        </div>
+        <h3>Storyboarding</h3>
+        <p>Developed storyboards to visualise key task flows and map out clear call-to-action (CTA) paths for users, enabling seamless interactions.</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_68dafb361d03442e8327ef8c9d8c42f2.png" alt="Storyboard of key task flows" width="1600" height="2438" loading="lazy">
+          </div>
+        </figure>
+        <h3>Error Scenarios</h3>
+        <p>Documented error scenarios and designed strategies for error prevention and efficient error handling, improving user trust and minimizing frustration.</p>
+        <figure>
+          <div class="errors">
+            <div>
+              <img src="images/mlplatform/21bc6c_0dbf5351b1924149b55046cdf3a307ff.png" alt="Error scenarios, image 1 of 6" width="1600" height="930" loading="lazy">
+              <img src="images/mlplatform/21bc6c_77d93fe615af47a9bf1e32c629bb054f.png" alt="Error scenarios, image 3 of 6" width="1600" height="932" loading="lazy">
+              <img src="images/mlplatform/21bc6c_45877979bc0441438d631e8cd956de2e.png" alt="Error scenarios, image 5 of 6" width="1600" height="696" loading="lazy">
+            </div>
+            <div>
+              <img src="images/mlplatform/21bc6c_538f0eb9c5cb4fe2b52665d980294c4e.png" alt="Error scenarios, image 2 of 6" width="1600" height="819" loading="lazy">
+              <img src="images/mlplatform/21bc6c_bead7ef0021247b3982df2081b9ea77a.png" alt="Error scenarios, image 4 of 6" width="1600" height="843" loading="lazy">
+              <img src="images/mlplatform/21bc6c_69fa354c79ef45669274695f476215e6.png" alt="Error scenarios, image 6 of 6" width="1600" height="629" loading="lazy">
+            </div>
+          </div>
+        </figure>
+        <h3>Design Plan</h3>
+        <p>Outlined a detailed execution plan that aligned UX research, UX design, and visual design with the backend development timeline, ensuring smooth collaboration between design and technical teams, ensuring timely delivery.</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_fb3b28e21d9c44b790971666e94ed298.png" alt="Design plan" width="1600" height="813" loading="lazy">
+          </div>
+        </figure>
+      </section>
+
+      <section id="prototype">
+        <h2>Prototype</h2>
+        <p>Iterative Designs</p>
+        <h3>Low Fidelity Wireframes</h3>
+        <p>Created POCs and iterated on low and high-fidelity wireframes to validate concepts and ensure functionality before moving into detailed visual design.</p>
+        <div class="compare">
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_317c3561d7cf4edc96ab29d7bfefd335.png" alt="Old design, image 1 of 3" width="1600" height="770" loading="lazy">
+            <img src="images/mlplatform/21bc6c_3cc6b3593b2c474d91f74200734affcf.png" alt="Old design, image 2 of 3" width="1600" height="770" loading="lazy">
+            <img src="images/mlplatform/21bc6c_3ca328957870433aa86f3047236cfb26.png" alt="Old design, image 3 of 3" width="1600" height="772" loading="lazy">
+          </div>
+          <figcaption>Old Design</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_e81eacd18a5f41ecb842fa47a4e87a33.png" alt="New improved design, image 1 of 2" width="1600" height="1274" loading="lazy">
+            <img src="images/mlplatform/21bc6c_7e343fc919dd42cb87ed2cfbf6605119.png" alt="New improved design, image 2 of 2" width="1600" height="1266" loading="lazy">
+          </div>
+          <figcaption>New improved design</figcaption>
+        </figure>
+        </div>
+        <div class="compare stacked">
+          <div>
+            <figure>
+              <div class="gallery">
+                <img src="images/mlplatform/21bc6c_abae734031444f6490f12e3f53578b1e.png" alt="Old design, image 1 of 2" width="1600" height="772" loading="lazy">
+                <img src="images/mlplatform/21bc6c_918957be0e854c66a62326717e58df27.png" alt="Old design, image 2 of 2" width="1600" height="772" loading="lazy">
+              </div>
+              <figcaption>Old Design</figcaption>
+            </figure>
+            <div class="gallery">
+              <img src="images/mlplatform/21bc6c_97f70ebec3a44dd89dd14b1afaf9d0d4.png" alt="Wireframe iteration, image 1 of 2" width="1600" height="1916" loading="lazy">
+              <img src="images/mlplatform/21bc6c_8b06b011e6874c87b3598e785d71fdf8.png" alt="Wireframe iteration, image 2 of 2" width="1600" height="2292" loading="lazy">
+            </div>
+          </div>
+          <div>
+            <figure>
+              <div class="gallery">
+                <img src="images/mlplatform/21bc6c_2b9ec76f0baa4455b48b95e17c69c8bf.png" alt="New improved design, image 1 of 2" width="1600" height="1541" loading="lazy">
+                <img src="images/mlplatform/21bc6c_1f36336d60ca4a58bbf9db54eceee742.png" alt="New improved design, image 2 of 2" width="1600" height="1541" loading="lazy">
+              </div>
+              <figcaption>New improved design</figcaption>
+            </figure>
+            <div class="gallery">
+              <img src="images/mlplatform/21bc6c_7e18693203b941f094f7ca9a0ce885b5.png" alt="Wireframe iteration detail" width="1600" height="3081" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <h3>Design Critique Sessions</h3>
+        <p>Collected structured feedback on the designs from cross-functional teams, refined the designs through iterations and finalized the visual design.</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_0e60726be9e348e68ce7665ba4c340ef.png" alt="Design critique session" width="1600" height="1020" loading="lazy">
+          </div>
+        </figure>
+        <h3>Visual Design</h3>
+        <p>Established a design system based on Material Design 5 principles to ensure consistency across the platform and facilitate an efficient handover to the front-end development team.</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_453f412ce81146ff8f119a0e32d702a6.png" alt="Design system" width="1600" height="1697" loading="lazy">
+          </div>
+        </figure>
+        <h3>High Fidelity Design</h3>
+        <p>Post iterations on the low fidelity mockups, based on critique sessions and usability testing, created high fidelity responsive designs with elements from new design system.</p>
+        <figure>
+          <div class="compare hifi">
+            <div class="gallery">
+              <img src="images/mlplatform/21bc6c_1f033a6e93ae4eb089cbfa1a192aff18.png" alt="High fidelity designs, image 1 of 8" width="1600" height="1668" loading="lazy">
+              <img src="images/mlplatform/21bc6c_d47f44e3847a48bb92f573b3620e054c.png" alt="High fidelity designs, image 3 of 8" width="1600" height="1277" loading="lazy">
+              <img src="images/mlplatform/21bc6c_6f9fd15b12234ef9a10bf58101df51ee.png" alt="High fidelity designs, image 5 of 8" width="1600" height="913" loading="lazy">
+              <img src="images/mlplatform/21bc6c_9ac5ee58f090425a83f4ebe967ade836.png" alt="High fidelity designs, image 7 of 8" width="1600" height="913" loading="lazy">
+            </div>
+            <div class="gallery">
+              <img src="images/mlplatform/21bc6c_79cbe2807c6b41ecb25f2a9131ad67ea.png" alt="High fidelity designs, image 2 of 8" width="1600" height="1516" loading="lazy">
+              <img src="images/mlplatform/21bc6c_645016da718b44a5bd7bb69ac1737fb3.png" alt="High fidelity designs, image 4 of 8" width="1600" height="931" loading="lazy">
+              <img src="images/mlplatform/21bc6c_51d88b4d0f694a4e9bacff71d85071c1.png" alt="High fidelity designs, image 6 of 8" width="1600" height="913" loading="lazy">
+              <img src="images/mlplatform/21bc6c_2e89353ba5dd48d9bf323b715297a361.png" alt="High fidelity designs, image 8 of 8" width="1600" height="1333" loading="lazy">
+            </div>
+          </div>
+        </figure>
+        <h3>Handover to Development</h3>
+        <p>To facilitate a seamless handover, I annotate design files to clarify the design intent, while also updating Jira stories and creating detailed documentation.</p>
+        <p>I also conduct design audits to evaluate the consistency and alignment with design guidelines.</p>
+        <figure>
+          <div class="gallery cols-2">
+            <img src="images/mlplatform/21bc6c_91bcc65bc1864f9797295705e4e7806e.png" alt="Annotated handover files, image 1 of 3" width="1162" height="1082" loading="lazy">
+            <img src="images/mlplatform/21bc6c_5a4fe719ff5b45cc954316597206d5ab.png" alt="Annotated handover files, image 2 of 3" width="1600" height="1005" loading="lazy">
+            <img src="images/mlplatform/21bc6c_d669003eb6834aa3b41bfaf39aa98ea0.png" alt="Annotated handover files, image 3 of 3" width="1600" height="761" loading="lazy">
+          </div>
+        </figure>
+      </section>
+
+      <section id="results">
+        <h2>Enterprise Redesign Results</h2>
+        <ul>
+          <li><strong>UI Adoption:</strong> Achieved over 50% increase in UI-based model deployments, demonstrating significant progress in platform usability and adoption rates.</li>
+          <li><strong>User Trust &amp; Error Handling:</strong> Improved user trust by enhancing error handling and integrating alerts for drift and outlier detection visualisations. This allowed users to identify and resolve issues faster, improving confidence in the platform.</li>
+          <li><strong>Optimized Secrets Management:</strong> Strengthened security and compliance by optimizing secrets management, which improved security practices while streamlining the user experience.</li>
+        </ul>
+        <p>These strategic improvements collectively boosted user engagement and satisfaction by addressing key usability pain points. The enhancements directly supported higher platform adoption among MLOps Engineers and Data Scientists.</p>
+      </section>
+
+      <section id="service">
+        <h2>Service Design Strategy</h2>
+        <h4>Project goal</h4>
+        <p>Streamline the installation process for Seldon by identifying and implementing improvements that minimize setup time and time to value. Improve technical documentation to enhance usability, making it easier for users to understand and engage with Seldon products.</p>
+        <h4>Project KPIs</h4>
+        <ol>
+          <li>Reduce installation time for Seldon enterprise platform to below 3 months</li>
+          <li>Decrease time to deploy the first model to production, from 6 months to under a month</li>
+          <li>Improve user engagement with technical documentation</li>
+          <li>Increase user satisfaction scores by enhancing documentation clarity</li>
+        </ol>
+        <h3>Reduced installation time from months to days driving customer acquisition and satisfaction</h3>
+        <ul>
+          <li>Facilitated a cross-functional design thinking workshop with contributions from Product, Technical, Customer Success, and Pre-Sales teams.</li>
+          <li>Optimized the installation process from customer scoping, pre-sales, platform setup, to first model deployment, driving faster time-to-value.</li>
+          <li>Proposed a new structure for technical documentation to improve clarity and support the streamlined installation process.</li>
+        </ul>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_c1d63424d4464805aa4cc4a6c644ffa1.png" alt="Design thinking workshop, image 1 of 2" width="1600" height="706" loading="lazy">
+            <img src="images/mlplatform/21bc6c_83dcaff4a71946b59172bfccc1d4761b.png" alt="Design thinking workshop, image 2 of 2" width="1600" height="386" loading="lazy">
+          </div>
+          <figcaption>Design Thinking Workshop</figcaption>
+        </figure>
+        <div class="compare">
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_153399b4317343efb3513a0ae046f2cc.png" alt="Workflow proposal 1" width="1600" height="1392" loading="lazy">
+          </div>
+          <figcaption>Workflow Proposal 1</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_f87b8e41bfd14defade09896bc829b46.png" alt="Workflow proposal 2" width="1600" height="1373" loading="lazy">
+          </div>
+          <figcaption>Workflow Proposal 2</figcaption>
+        </figure>
+        </div>
+        <div class="compare">
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_aa3969d0a917486b9d51e8cc05d2f1d8.png" alt="Impact versus effort matrix" width="1600" height="1042" loading="lazy">
+          </div>
+          <figcaption>Impact Vs Effort Matrix</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_f948ebd9a23e440dad4b5ac6413e5786.png" alt="Optimised workflow" width="1600" height="908" loading="lazy">
+          </div>
+          <figcaption>Optimised Workflow</figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section id="journey">
+        <h2>Define End-to-End Product Journey</h2>
+        <h3>Customer Journey Map</h3>
+        <p>Mapped existing touchpoints and identified areas for improvement. Created a comprehensive user journey covering Pre-Sales, Installations, Deployment, and Post-Deployment Experience, tailored to MLOps, DevOps, and Data Scientist personas, ensuring a more efficient and seamless process.</p>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_91247a3eda2a43e09aaf7b55f0dc575b.png" alt="User journey map" width="951" height="6000" loading="lazy">
+          </div>
+          <figcaption>User Journey Map</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_c24557bd73b148e5b400a7f38bb64bd0.png" alt="User needs and pain points" width="1600" height="1123" loading="lazy">
+          </div>
+          <figcaption>User Needs, Pain Points</figcaption>
+        </figure>
+        <h3>Redefined User Personas</h3>
+        <p>Updated the primary persona (DevOps) and secondary persona (Data Scientist) based on new research and product alignment. Introduced a new Business Leader persona, adding depth to our understanding of customer needs and further informing the product roadmap.</p>
+        <figure>
+          <div class="gallery cols-2">
+            <img src="images/mlplatform/21bc6c_0ddac952e56d4681914dc3449564aa19.png" alt="Updated user personas, image 1 of 3" width="1600" height="1430" loading="lazy">
+            <img src="images/mlplatform/21bc6c_033a3da58e9f4e10a8d3cd9edcfeaa52.png" alt="Updated user personas, image 2 of 3" width="1600" height="1430" loading="lazy">
+            <img src="images/mlplatform/21bc6c_6d61d7281f324f60a325184a26587d72.png" alt="Updated user personas, image 3 of 3" width="1600" height="1430" loading="lazy">
+          </div>
+        </figure>
+        <h3>Card Sorting Exercise</h3>
+        <ul>
+          <li>Ran open card sorting with Product and Sales teams to capture information architecture for Seldon documentation.</li>
+          <li>I then validated these insights through a Tree Testing exercise with the Customer Success and Engineering teams, using Useberry tool.</li>
+          <li>Finally, proposed a structure to the Tech Writer for implementation.</li>
+        </ul>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_e939f6063f14466c814653793aeceb92.png" alt="Card sorting exercise, image 1 of 3" width="1600" height="813" loading="lazy">
+            <img src="images/mlplatform/21bc6c_dfd45f81b6b84cd8a0e6d8d69fc06526.png" alt="Card sorting exercise, image 2 of 3" width="1600" height="2562" loading="lazy">
+            <img src="images/mlplatform/21bc6c_0b3a2cb5c40f4705b31ae9df514d2915.png" alt="Card sorting exercise, image 3 of 3" width="1600" height="2743" loading="lazy">
+          </div>
+          <figcaption>Card Sorting Exercise</figcaption>
+        </figure>
+        <figure>
+          <div class="gallery cols-1">
+            <img src="images/mlplatform/21bc6c_39fc892ada094041924ced5145a72235.png" alt="Proposed documentation structure, image 1 of 2" width="1600" height="1515" loading="lazy">
+            <img src="images/mlplatform/21bc6c_e1beb3b49f494f668a213e69fd0f424a.png" alt="Proposed documentation structure, image 2 of 2" width="1600" height="2551" loading="lazy">
+          </div>
+          <figcaption>Proposed Structure</figcaption>
+        </figure>
+      </section>
+
+      <section id="outcomes">
+        <h2>Service Design Results</h2>
+        <ul>
+          <li>Faster first model deployment to production, from months to days, boosting user adoption and efficiency, and speeding up time-to-value.</li>
+          <li>Improved documentation engagement with a clearer structure, leading to fewer support tickets and higher user satisfaction.</li>
+        </ul>
+      </section>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <ul>
+          <li><a href="#need">Discovering the need</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#research">Empathise &amp; define</a></li>
+          <li><a href="#ideate">Ideate</a></li>
+          <li><a href="#strategy">Redesign strategy</a></li>
+          <li><a href="#users">User needs</a></li>
+          <li><a href="#prototype">Prototype</a></li>
+          <li><a href="#results">Redesign results</a></li>
+          <li><a href="#service">Service design</a></li>
+          <li><a href="#journey">Product journey</a></li>
+          <li><a href="#outcomes">Service results</a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container bar">
+      <p>&copy; 2026 Ashwini Arumugam</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="work.html" aria-current="page">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
+              <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

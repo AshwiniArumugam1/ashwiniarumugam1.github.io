@@ -1,0 +1,386 @@
+/* Machine Learning Platform case study. Load after styles.css */
+
+.page-mlplatform .container {
+  max-width: 1280px; /* same width as Home and Work */
+}
+
+/* Title */
+.case-intro {
+  margin-bottom: 64px;
+}
+
+.case-intro h1 {
+  max-width: 830px;
+  margin-bottom: 0;
+}
+
+.case-intro .client {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Two columns: content on the left, contents list on the right */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 64px;
+  align-items: start;
+}
+
+.content section {
+  margin-bottom: 96px;
+  scroll-margin-top: 32px; /* space above a section after clicking its link */
+}
+
+.content section:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+.content h2,
+.content h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #222;
+}
+
+.content h2 {
+  margin: 0 0 32px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.content h3 {
+  margin: 64px 0 16px;
+  font-size: 26px;
+}
+
+.content h4 {
+  margin: 32px 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* Lists */
+.content section > ul,
+.content section > ol {
+  max-width: 830px;
+  margin: 0 0 24px;
+  padding-left: 24px;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+}
+
+.content li {
+  margin-bottom: 12px;
+}
+
+/* Approach steps */
+.approach {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.approach div {
+  border-top: 2px solid #222;
+  padding-top: 16px;
+}
+
+.approach dt {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.approach dd {
+  margin: 0;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* Images */
+figure {
+  margin: 32px 0;
+}
+
+.gallery {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery img {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Side by side comparison */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* Contents list */
+.toc {
+  position: sticky;
+  top: 32px;
+}
+
+.toc ul {
+  flex-direction: column; /* overrides the row layout in styles.css */
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.toc a {
+  display: block;
+  padding: 6px 0 6px 16px;
+  border-left: 2px solid #ddd;
+  font-size: 14px;
+}
+
+.toc a[aria-current="true"] {
+  border-left-color: #551a8b;
+  color: #551a8b;
+  font-weight: 500;
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toc {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .cols-2,
+  .cols-3,
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Dark theme */
+html {
+  color-scheme: dark; /* dark scrollbar and browser defaults */
+}
+
+body.page-mlplatform {
+  background-color: #000;
+  color: #e6e6e6;
+}
+
+.page-mlplatform header,
+.page-mlplatform footer {
+  background-color: #111;
+  color: #e6e6e6;
+}
+
+.page-mlplatform h1,
+.page-mlplatform .content h2,
+.page-mlplatform .content h3 {
+  color: #fff;
+}
+
+.page-mlplatform .case-intro .client,
+.page-mlplatform .content h4,
+.page-mlplatform .approach dd,
+.page-mlplatform figcaption,
+.page-mlplatform nav a {
+  color: #b3b3b3;
+}
+
+.page-mlplatform nav a:hover,
+.page-mlplatform nav a:focus-visible,
+.page-mlplatform nav a[aria-current="page"] {
+  color: #fff;
+}
+
+.page-mlplatform .logo {
+  border-color: #fff;
+  color: #fff;
+}
+
+.page-mlplatform .linkedin img {
+  filter: invert(1); /* turns the black icon white */
+}
+
+.page-mlplatform .approach div {
+  border-top-color: #fff;
+}
+
+.page-mlplatform .gallery img,
+.page-mlplatform .toc a {
+  border-color: #333;
+}
+
+.page-mlplatform .toc a[aria-current="true"] {
+  border-left-color: #c9a7f5; /* lighter purple, readable on black */
+  color: #c9a7f5;
+}
+
+/* Pros and cons */
+.pros-cons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* pros left, cons right */
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.pros-cons h4 {
+  margin-top: 0;
+}
+
+.pros-cons ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .pros-cons {
+    grid-template-columns: minmax(0, 1fr); /* stack on phones */
+  }
+}
+
+/* Verta and Vertex AI: flow diagram and product screens side by side on white */
+.gallery.verta,
+.gallery.vertex {
+  gap: 24px;
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.gallery.verta {
+  grid-template-columns: 7680fr 6300fr; /* image widths, so both end up the same height */
+}
+
+.gallery.vertex {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-mlplatform .gallery.verta img,
+.page-mlplatform .gallery.vertex img {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  .gallery.verta,
+  .gallery.vertex {
+    grid-template-columns: minmax(0, 1fr); /* stack on phones */
+  }
+}
+
+/* Interview guide: first page on the left, the other two stacked on the right */
+.gallery.interview img:first-child {
+  grid-row: span 2;
+}
+
+@media (max-width: 700px) {
+  .gallery.interview img:first-child {
+    grid-row: auto; /* one column on phones */
+  }
+}
+
+/* Research synthesis: three boards side by side */
+.gallery.synthesis {
+  grid-template-columns: 3948fr 3948fr 1560fr; /* image widths, so all three are the same height */
+}
+
+.page-mlplatform .gallery.synthesis img {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  .gallery.synthesis {
+    grid-template-columns: minmax(0, 1fr); /* stack on phones */
+  }
+}
+
+/* Product roadmap: two boards side by side */
+.gallery.roadmap {
+  grid-template-columns: 4410fr 4710fr; /* image widths, so both are the same height */
+}
+
+.page-mlplatform .gallery.roadmap img {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  .gallery.roadmap {
+    grid-template-columns: minmax(0, 1fr); /* stack on phones */
+  }
+}
+
+/* Error scenarios: two stacks of images with no gaps */
+.errors {
+  display: grid;
+  grid-template-columns: 1432fr 1598fr; /* balances the two stack heights so rows line up */
+  align-items: start;
+}
+
+.errors img {
+  display: block; /* removes the small gap under each image */
+  width: 100%;
+  height: auto;
+}
+
+/* Wireframes: each column flows on its own, so there are no empty spaces */
+.compare.stacked figure {
+  margin: 0 0 16px;
+}
+
+/* High fidelity designs: two columns with small, even spacing */
+.compare.hifi {
+  gap: 8px;
+}
+
+.compare.hifi .gallery {
+  gap: 8px;
+}
+
+.page-mlplatform .compare.hifi img {
+  border: 0;
+  border-radius: 4px;
+}
