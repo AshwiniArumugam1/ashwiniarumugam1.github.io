@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PX Agent | Ashwini Arumugam</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+  <link rel="stylesheet" href="pxagent.css" />
+  <script src="case-study.js" defer></script>
+  <link rel="stylesheet" href="case-nav.css" />
+  <script src="case-nav.js" defer></script>
+</head>
+<body class="page-case page-agent slide-in">
+  <header>
+    <div class="container bar">
+      <a class="text-link" href="work.html"><span aria-hidden="true">&larr;</span> Back to work</a>
+    </div>
+  </header>
+
+<main class="container case-layout has-hero">
+
+     <section id="about" class="hero">
+  <p class="eyebrow">PhysicsX</p>
+  <h1>Agent: Configuration Assistant</h1>
+
+  <div>
+    <p class="lead">Designing and building agentic experiences for complex engineering workflows</p>
+    <dl>
+      <dt class="eyebrow">Role</dt>
+      <dd>Senior Product Designer | Design Lead</dd>
+      <dt class="eyebrow">Scope</dt>
+      <dd>Problem framing, Persona and workflow, Agent behaviour design, Agentic system design, Coded prototype</dd>
+      <dt class="eyebrow">Team</dt>
+      <dd>AI engineers, platform engineers and product stakeholders.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <img src="images/pxagent/pxagent-hero.png" width="2048" height="1604" alt="Configuration assistant beside the preprocessing screen, showing a sample preview of the applied layers">
+  </figure>
+</section>
+
+    <nav class="toc" aria-label="Contents">
+      <p class="eyebrow">Contents</p>
+      <ul>
+      <li><a href="#about">About the project</a></li>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#oppurtunity">Opportunity</a></li>
+      <li><a href="#users">Users</a></li>
+      <li><a href="#Phase 1: Agent capabilities">Phase 1: Capabilities</a></li>
+      <li><a href="#phase-2">Phase 2: Platform UI</a></li>
+      <li><a href="#agent-system">Agent as a system</a></li>
+      <li><a href="#Workflows">Agent workflows</a></li>
+      <li><a href="#trust">Agent trust</a></li>
+      <li><a href="#design-engineering">Design engineering</a></li>
+      <li><a href="#prototype">Prototype</a></li>
+      <li><a href="#outcomes">Outcomes</a></li>
+      <li><a href="#reflections">Reflections</a></li>
+      </ul>
+    </nav>
+
+    <div class="case-content">
+
+      <section id="overview">
+        <p class="eyebrow">Overview</p>
+        <h2>Helping engineers configure ML pipelines</h2>
+        <div class="prose">
+          <p>I led the design strategy for an AI agent that helps engineering teams configure machine learning pipelines without requiring deep machine learning expertise.
+          The work explored two distinct environments: an IDE-based experience for data scientists and an integrated platform experience for simulation engineers. While the underlying agent capabilities remained consistent, the interaction model, level of guidance and degree of autonomy needed to adapt to each user's context.
+          <br /> Rather than treating the agent as a conversational interface, I approached it as an intelligent system capable of understanding context, reasoning across multiple steps, interacting with tools and executing workflows while keeping users informed and in control.
+          <br />The work involved defining agent behaviour, designing interaction and execution models, collaborating with AI engineers on the MCP-based infrastructure, and building a working React and TypeScript prototype connected to a live agent.</p>
+          <h3>Responsibilities</h3>
+          <p>Product and problem framing <br />User research and workflow definition<br />Agent behaviour and interaction architecture<br />Autonomy, adaptability and transparency principles<br />Human-in-the-loop interaction design<br />Design systems and design tokens<br />Coded prototyping and design engineering<br />Technical collaboration and implementation reviews</p>
+          <h3>Technology</h3>
+          <p>React, TypeScript, VS Code, GitHub and MCP-based agent infrastructure.</p>
+        </div>
+      </section>
+
+      <section id="oppurtunity">
+        <p class="eyebrow">Oppurtunity</p>
+        <h2>Moving beyond configuration interfaces</h2>
+        <div class="prose">
+          <p>Configuring ML pipelines for engineering simulations involves complex, interconnected decisions. While earlier iterations replaced YAML with dynamic forms, users still needed to understand what to configure, why it mattered and how choices affected downstream workflows. Knowledge was fragmented across schemas, documentation, pipeline definitions and individual expertise.
+          This created an opportunity for an agent to interpret project context, guide configuration and execute tasks, while keeping its decisions transparent and under engineering control.</p>
+          <p>The design question: How might we enable an AI agent to handle complex configuration work while maintaining engineering confidence, transparency and user control?</p>
+        </div>
+                <figure class="diagram opp" aria-labelledby="opp-title">
+          <figcaption id="opp-title">The engineer stops being the integration layer</figcaption>
+
+          <div class="opp-panels">
+            <!-- Before -->
+            <div class="panel">
+              <p class="panel-label">Before</p>
+              <ul class="chips">
+                <li class="chip tool">YAML files</li>
+                <li class="chip tool">Dynamic forms</li>
+                <li class="chip tool">Schemas</li>
+                <li class="chip tool">Pipeline definitions</li>
+                <li class="chip tool">Documentation</li>
+                <li class="chip tool">Expert knowledge</li>
+              </ul>
+              <p class="arrow" aria-hidden="true">&darr;</p>
+              <div class="node user">
+                <p class="node-title">Engineer pieces it together</p>
+                <ul class="questions">
+                  <li>What do I configure?</li>
+                  <li>Why does this choice matter?</li>
+                  <li>Is the pipeline right?</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- With the agent -->
+            <div class="panel">
+              <p class="panel-label">With the agent</p>
+              <ul class="chips">
+                <li class="chip tool">YAML files</li>
+                <li class="chip tool">Dynamic forms</li>
+                <li class="chip tool">Schemas</li>
+                <li class="chip tool">Pipeline definitions</li>
+                <li class="chip tool">Documentation</li>
+                <li class="chip tool">Expert knowledge</li>
+              </ul>
+              <p class="arrow" aria-hidden="true">&darr;</p>
+              <div class="node agent">
+                <p class="node-title">Agent reasons over the context</p>
+                <ul class="steps">
+                  <li>Interprets the project</li>
+                  <li>Identifies requirements</li>
+                  <li>Recommends an approach</li>
+                  <li>Executes parts of the workflow</li>
+                </ul>
+              </div>
+              <p class="arrow" aria-hidden="true">&darr;</p>
+              <div class="node user">
+                <p class="node-title">Engineer sees reasoning, decisions and limits</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="legend">
+            <li><span class="key tool"></span>Sources of knowledge</li>
+            <li><span class="key agent"></span>Agent</li>
+            <li><span class="key user"></span>Engineer</li>
+          </ul>
+        </figure>
+      </section>
+
+       <section id="users">
+        <p class="eyebrow">User groups</p>
+        <h2>Understanding two users, two working environments</h2>
+        <div class="prose">
+          <p>The exploration focused on two user groups with different levels of ML expertise and distinct working environments.</p>
+          <h3>Data Scientists: Working with the IDE</h3>
+          <p>Needed a project-aware agent that could understand existing configurations, access platform knowledge and work alongside their established development tools.</p>
+          <h3>Simulation engineers: Working within the platform</h3>
+          <p>Needed guided configuration, clear explanations and actionable recommendations without having to navigate the underlying complexity of ML workflows.</p>
+          <h3>A shared problem, different interaction models</h3>
+          <p>The opportunity was to create a consistent agent behaviour model that adapted to each user's expertise, workflow and environment.</p>
+        </div>
+                <figure class="diagram users" aria-labelledby="users-title">
+          <figcaption id="users-title">Same agent, different role: collaborator or guide</figcaption>
+
+          <div class="spectrum">
+            <span>More ML expertise</span>
+            <div class="track" aria-hidden="true"></div>
+            <span>More guidance from the agent</span>
+          </div>
+
+          <div class="user-cards">
+            <div class="node user">
+              <p class="panel-label">Data scientists</p>
+              <dl>
+                <dt>Works in</dt>
+                <dd>IDE, notebooks, command line, AI coding assistants</dd>
+                <dt>Needs</dt>
+                <dd>An agent that understands the ML project, reasons over existing configurations and reaches platform knowledge</dd>
+                <dt>Agent role</dt>
+                <dd><strong>Capable collaborator</strong></dd>
+              </dl>
+            </div>
+
+            <div class="node user">
+              <p class="panel-label">Simulation engineers</p>
+              <dl>
+                <dt>Works in</dt>
+                <dd>The platform UI. A much larger user group</dd>
+                <dt>Needs</dt>
+                <dd>To configure and run ML pipelines without understanding every technical decision</dd>
+                <dt>Agent role</dt>
+                <dd><strong>Guide</strong>: explains decisions, flags ambiguity, makes consequences clear</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="node agent shared">
+            <p class="node-title">One agent behaviour model, adapted to each user and surface</p>
+          </div>
+        </figure>
+      </section>
+           
+        <section id="Phase 1: Agent capabilities">
+        <p class="eyebrow">Phase 1: Agent capabilities</p>
+        <h2>Exploring agent capabilities within the IDE</h2>
+        <div class="prose">
+            <p>I initiated the exploration with data scientists, who were already integrating AI tools into their everyday workflows.
+                Through interviews with five delivery engineers, I found that AI-assisted development was already becoming part of their working practices. The missing capability was an agent that could reason over the actual ML project, understand its structure and access the relevant platform context.
+                I worked closely with the AI engineering team through regular working sessions to explore the agent's capabilities, interaction patterns and technical possibilities.</p>
+            <br /> 
+                <P class="lead-in">The exploration focused on three opportunities:</P>
+                <h3 class="tight">Understanding project context</h3>
+                <p>Enabling the agent to inspect project structures, configurations and relevant technical information rather than relying exclusively on user prompts.</p>
+                <h3>Identifying readiness and risk</h3>
+                <p>Helping data scientists understand pipeline readiness, surface potential issues and identify decisions that could affect downstream stages.</p>
+                <H3>Supporting multi-step workflows</H3>
+                <P>Exploring how an agent could support the creation, execution, training and analysis of ML pipelines from within the IDE. I translated these opportunities into user scenarios, agent interaction flows and an end-to-end workflow for working with pipelines inside VS Code.</P>
+                <H3>From exploration to implementation</H3>
+                <P>The work helped establish an initial behaviour model for how an agent could reason about project context, identify gaps and guide users through complex technical workflows.
+                    Although the original dedicated IDE extension was not adopted, the interaction patterns and behaviour model informed the team's subsequent MCP-based agent development.
+                    This was an important learning: the value was not necessarily in creating another interface, but in defining the intelligence and behaviours that could operate across existing development environments.</P>
+            </div>
+      </section>       
+    
+
+      <section id="phase-2">
+        <p class="eyebrow">Phase 2: Platform UI</p>
+        <h2>Bringing the agent into the platform</h2>
+        <div class="prose">
+          <p>The focus shifted as the platform's primary audience evolved towards simulation engineers.
+             Unlike data scientists, simulation engineers worked almost entirely within the platform UI. They needed an experience that made complex ML configuration accessible without requiring them to understand the underlying implementation. This required a different design approach.</p>
+          <p>In the IDE, an agent could rely on the user's technical expertise and existing development environment. Within the platform, the product needed to take greater responsibility for how the agent behaved, when it intervened, what it could change and how it communicated its decisions.
+             I carried forward the underlying behaviour principles from the IDE exploration, but redesigned the interaction model around the needs of simulation engineers.</p>  
+          <p>The focus moved from providing an intelligent assistant to designing a guided, context-aware agent that could plan, reason, propose changes and execute actions with appropriate levels of user involvement.</p>  
+            </div>
+        <!-- IMAGE: storyboard, format matrix, autonomy matrix -->
+      </section>
+
+      <section id="agent-system">
+        <p class="eyebrow">Agent as a system</p>
+        <h2>Designing the agent as a system, not a chatbot</h2>
+        <div class="prose">
+            <p class="lead-in">I approached the agent as a system with behaviour that changes according to context, user intent and execution state.
+            Three principles guided the design.</p>
+            <h3>Autonomy: Defining what the agent can do independently</h3>     
+            <p>An effective agent should not require users to approve every minor operation. Equally, it should not make consequential decisions without appropriate oversight.
+               I established an autonomy model that defined which actions the agent could perform independently, which required user approval and which were outside its permitted scope. The objective was to give the agent enough freedom to be useful while maintaining clear boundaries around consequential actions.</p>   
+            <h3>Adaptability: Responding to context and uncertainty</h3>    
+            <p>Engineering data is rarely uniform. Different formats introduce different challenges, and not every decision can be resolved through automated analysis.
+               I designed the agent to adapt its behaviour based on the data it encountered, the available context and the decisions required from the engineer.
+               Rather than following a rigid sequence, the agent could identify missing information, recognise uncertainty and ask targeted questions when human judgement was needed.</p>
+            <h3>Transparency: Making reasoning and actions visible</h3>
+            <p>Trust cannot be established through conversational language alone. Users need to understand what an agent is doing, why it is doing it, what information it is using and what will change as a result.
+               I made transparency a fundamental part of the interaction model, ensuring that the agent communicated its intentions before executing consequential changes.</p>
+            </div>
+                    <figure class="diagram matrix autonomy" aria-labelledby="autonomy-title">
+          <p class="panel-label">Autonomy matrix</p>
+          <figcaption id="autonomy-title">What the agent may do on its own, and what it must ask</figcaption>
+          <p class="diagram-intro">Act when it is cheap, ask when it is costly, never change data silently, and keep the human as the decider.</p>
+
+          <ol class="levels">
+            <li class="lvl-1"><strong>1 Observe and log</strong>Acts on its own and records what it did. For reads, checks and cheap tests.</li>
+            <li class="lvl-2"><strong>2 Suggest</strong>Proposes. Nothing changes until the engineer acts on it.</li>
+            <li class="lvl-3"><strong>3 Preview, then apply</strong>Shows the result of a change before it is applied. The engineer approves.</li>
+            <li class="lvl-4"><strong>4 Confirm cost</strong>States the compute or time it will use, and waits for a go-ahead.</li>
+            <li class="lvl-5"><strong>5 Explicit confirmation</strong>For actions that cannot be undone or that others rely on. The engineer types to confirm.</li>
+          </ol>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="autonomy-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Agent action</th>
+                  <th scope="col">Cost</th>
+                  <th scope="col">Undo</th>
+                  <th scope="col" class="by-agent">Level</th>
+                  <th scope="col">UI pattern</th>
+                  <th scope="col">Rule it follows</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="2">Importer</th><td>Profile imported data and check run coverage</td><td>None</td><td>Not needed</td><td><span class="lvl lvl-1">1 Observe and log</span></td><td>Activity log</td><td>Ground claims in the data</td></tr>
+                <tr><td>Re-run the import</td><td>Medium</td><td>Yes, old h5 kept</td><td><span class="lvl lvl-4">4 Confirm cost</span></td><td>Cost confirmation</td><td>Ask when costly</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="4">Preprocessing</th><td>Draft a config for each data format</td><td>None</td><td>Yes</td><td><span class="lvl lvl-2">2 Suggest</span></td><td>Proposal card</td><td>Show before acting</td></tr>
+                <tr><td>Try a draft on a small sample</td><td>Low</td><td>Yes</td><td><span class="lvl lvl-1">1 Observe and log</span></td><td>Activity log</td><td>Act when cheap</td></tr>
+                <tr><td>Fix outliers or fill missing values</td><td>Low</td><td>Yes, versioned</td><td><span class="lvl lvl-3">3 Preview, then apply</span></td><td>Preview with diff</td><td>Never change data silently</td></tr>
+                <tr><td>Apply the config to the full dataset</td><td>Medium</td><td>Partly, needs a re-run</td><td><span class="lvl lvl-4">4 Confirm cost</span></td><td>Cost confirmation</td><td>Ask when costly</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="1">Data split</th><td>Apply the split by run, edge runs held back</td><td>Low</td><td>Yes</td><td><span class="lvl lvl-3">3 Preview, then apply</span></td><td>Preview with diff</td><td>Show before acting</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="5">Modelling</th><td>Recommend a model family, only when asked</td><td>None</td><td>Not needed</td><td><span class="lvl lvl-2">2 Suggest</span></td><td>Proposal card</td><td>The human decides</td></tr>
+                <tr><td>Draft candidate model graphs</td><td>None</td><td>Yes</td><td><span class="lvl lvl-2">2 Suggest</span></td><td>Proposal card</td><td>The human decides</td></tr>
+                <tr><td>Edit a node or a training setting</td><td>Low</td><td>Yes</td><td><span class="lvl lvl-3">3 Preview, then apply</span></td><td>Preview with diff</td><td>Show before acting</td></tr>
+                <tr><td>Validate the graph, run a tiny test batch</td><td>Low</td><td>Not needed</td><td><span class="lvl lvl-1">1 Observe and log</span></td><td>Activity log</td><td>Act when cheap</td></tr>
+                <tr><td>Start a training run</td><td>High</td><td>Partly, compute is spent</td><td><span class="lvl lvl-4">4 Confirm cost</span></td><td>Cost confirmation</td><td>Ask when costly</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="2">Evaluation</th><td>Run evaluation on held-out runs</td><td>Low</td><td>Not needed</td><td><span class="lvl lvl-1">1 Observe and log</span></td><td>Activity log</td><td>Ground claims in the data</td></tr>
+                <tr><td>Suggest the next edit after a run</td><td>None</td><td>Not needed</td><td><span class="lvl lvl-2">2 Suggest</span></td><td>Proposal card</td><td>Show uncertainty and valid range</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="2">Domain twin</th><td>Write run results and calibration into the twin</td><td>None</td><td>Yes, versioned</td><td><span class="lvl lvl-3">3 Preview, then apply</span></td><td>Preview with diff</td><td>Never change data silently</td></tr>
+                <tr><td>Publish a model version for use</td><td>Low</td><td>Partly</td><td><span class="lvl lvl-5">5 Explicit confirmation</span></td><td>Typed confirmation</td><td>The human decides</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+          </section>
+
+      <section id="Workflows">
+        <p class="eyebrow">Agent workflows</p>
+        <h2>Translating agent behaviour into executable workflows</h2>
+        <div class="prose">
+            <p class="lead-in">A key part of the design work was defining how the agent would move from a user's goal to an executed configuration. I explored this through end-to-end scenarios covering preprocessing and modelling.</p>            
+            <h3>Preprocessing: From intent to configuration</h3>
+            <p>The engineer starts with a goal expressed in natural language: "Set up preprocessing for this dataset so I can train on it."
+               Rather than immediately generating configuration, the agent breaks the task into a sequence of steps.
+               It establishes a plan, inspects the available data, identifies relevant formats, proposes preprocessing settings and validates its recommendations against a sample.
+               When information is ambiguous or requires engineering judgement, the agent asks the user rather than making an assumption.
+               The engineer can review the proposed configuration and understand the changes before approving them.</p>
+            <h3>Modelling: Supporting decisions rather than replacing them</h3>
+            <p>Modelling presents a different challenge because the configuration is structured as a graph rather than a collection of independent parameters. Here, I designed a more collaborative interaction.
+               The engineer first selects the model family. The agent then proposes three candidate model graphs within that family, allowing the engineer to compare and refine the options through smaller, scoped changes.
+               This approach reduces the cognitive burden of constructing complex configurations while preserving the engineer's ownership of important modelling decisions.</p>
+            <h3>Designing for different data formats</h3>
+            <p>I also developed a format-specific behaviour matrix to define what the agent should inspect, validate and ask the engineer to decide. For example:
+               Mesh data can vary in units, resolution and geometry representation. <br /> Scalar data can contain outliers that may be genuine rather than erroneous. <br />Arrays can differ in shape and structure. <br />Tables can contain missing keys or inconsistent fields.</p>
+            <p>The matrix separated automated checks from decisions that required domain expertise. This was important in establishing a clear boundary between what the agent could confidently determine and where human judgement remained essential.</p>
+            </div>
+        <figure class="diagram matrix" aria-labelledby="matrix-title">
+          <p class="panel-label">Format matrix &middot; Preprocessing</p>
+          <figcaption id="matrix-title">What the agent handles, and what stays with the engineer</figcaption>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="matrix-title">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Format</span></th>
+                  <th scope="col">What it holds</th>
+                  <th scope="col">Where it breaks</th>
+                  <th scope="col" class="by-agent">What the agent reads</th>
+                  <th scope="col" class="by-agent">Checked automatically</th>
+                  <th scope="col" class="by-engineer">Engineer decides</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Geometries</th>
+                  <td>The shape of each design, stored as meshes or other geometry files.</td>
+                  <td>Different representations, resolutions, units and orientations from run to run, so shapes cannot be compared directly.</td>
+                  <td>The files, their metadata, and the representation the model component expects.</td>
+                  <td>Units, orientation, resolution consistency, unreadable or empty files.</td>
+                  <td class="by-engineer">Which representation to train on.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Scalars</th>
+                  <td>Single values per run: parameters, boundary conditions, material properties.</td>
+                  <td>Very different ranges and units, constant or duplicated values, outliers that may be real.</td>
+                  <td>Range, units and distribution of each value.</td>
+                  <td>Out-of-range values, constant columns, unit mismatches.</td>
+                  <td class="by-engineer">Which values are inputs, and whether an outlier is real or a bad record.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Arrays</th>
+                  <td>Results over space or time: field values and time series.</td>
+                  <td>Different shapes, lengths, resolutions or axis order between runs; missing or invalid values.</td>
+                  <td>Shapes, axes, and whether values sit on a grid or on points.</td>
+                  <td>Shape consistency, invalid values, axis order.</td>
+                  <td class="by-engineer">Whether to resample and which arrays are the targets.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tables</th>
+                  <td>Run metadata and labels: ids, status, tags.</td>
+                  <td>Mixed types, missing values, duplicated keys, rows with no matching file.</td>
+                  <td>Columns, types and the key that links to the other formats.</td>
+                  <td>Types, duplicate keys, rows without matches.</td>
+                  <td class="by-engineer">How to treat missing values and which runs to exclude.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>      
+      </section>
+
+            <section id="trust">
+        <p class="eyebrow">Agent trust</p>
+        <h2>Designing trust into the interaction model</h2>
+        <div class="prose">
+          <p>I translated the behaviour principles into four core interaction patterns.</p>
+          <h3>1. Plan: Making intent and progress visible</h3>
+          <p>Before taking action, the agent presents a structured plan outlining the steps it intends to perform.
+          Each step has an explicit execution state: pending, running, completed, uncertain, failed or stopped.
+          This gives the user visibility into the agent's progress and makes multi-step execution easier to understand.</p>
+          <h3>2. Decision: Knowing when to ask rather than assume</h3>
+          <p>When the agent encounters ambiguity, it pauses and asks for input.
+          For example, when a simulation run has a clamped reading, the agent explains what it found and offers three options: keep the run, drop it, or postpone the decision. It recommends one, but nothing happens until the engineer confirms.
+          The objective is to avoid false confidence and ensure that decisions requiring engineering judgement remain with the engineer.</p>
+          <figure>
+            <img src="images/pxagent/trust-decision.png" width="2920" height="1658" loading="lazy"
+              alt="VS Code with an accessibility test on the left and the prototype on the right, showing a decision card asking whether to keep or drop run-099, with the agent's evidence and recommendation">
+            <figcaption>A decision card, and the automated test that checks it is keyboard focused and passes accessibility checks.</figcaption>
+          </figure>  
+          <h3>3. Proposed changes: Making the impact inspectable</h3>          
+          <p>Before modifying the pipeline, the agent presents a structured change proposal.
+          Each proposed step includes its rationale and origin, alongside a clear indication of what will be added and what will remain unchanged.
+          This creates a reviewable boundary between the agent's recommendations and changes actually applied to the system.</p>
+                    <figure>
+            <img src="images/pxagent/trust-plan.png" width="2914" height="1664" loading="lazy"
+              alt="VS Code with the ChangeActions component code on the left and the prototype on the right, showing the agent's plan with step states and a proposed change card with Reject and Approve">
+            <figcaption>The plan with step states, the proposed change, and the component code behind its Reject and Approve actions.</figcaption>
+          </figure>
+          <h3>4. Approval, rejection and undo: Keeping users in control</h3>
+          <p>The final interaction establishes explicit control over execution.
+          The engineer can approve the proposed changes, reject them or undo an individual change.
+          Approved changes are reflected in the pipeline, while rejected proposals leave the existing configuration untouched.
+          This approach makes agent actions more predictable and reversible, particularly in workflows where configuration decisions can have downstream consequences.</p>
+        </div>
+      </section>
+
+      <section id="design-engineering">
+        <p class="eyebrow">Design engineering</p>
+        <h2>From interaction design to design engineering</h2>
+        <div class="prose">
+          <p>I wanted to validate the agent experience beyond static designs.
+          Agentic products are inherently dynamic. Their behaviour depends on context, execution state, uncertainty and the outcome of interactions with tools.
+          Traditional screen-based prototyping was not sufficient to explore these behaviours in a meaningful way.
+          I therefore took a hands-on approach to building a working React and TypeScript prototype connected to a live agent.</p>
+          <h3>Translating design decisions into code</h3>
+          <p>I used VS Code as my development environment and an AI coding agent to accelerate implementation.
+          Rather than treating code generation as a black box, I established the implementation structure, defined the interaction requirements and reviewed the generated code through an iterative development process.
+          The prototype allowed me to explore the agent experience as an executable system, including its interaction states, proposed changes and approval workflows.</p>
+                    <figure>
+            <video controls muted playsinline preload="metadata" aria-label="Building the prototype in VS Code: code on one side, the running prototype on the other" data-speed="2">
+              <source src="images/pxagent/build.mp4" type="video/mp4">
+            </video>
+            <figcaption>Building the prototype in code, one scoped change at a time.</figcaption>
+          </figure>
+          <h3>Establishing a structured AI-assisted development workflow</h3>
+          <p>Working with an AI coding agent required a different approach to planning and implementation.
+          I introduced a structured workflow to keep development predictable and maintain quality.</p>
+          <h3>Planning before implementation</h3>
+          <p>Each development task was broken into smaller units with a defined objective, expected states, implementation scope and acceptance criteria.</p>
+          <h3>Scoped implementation</h3>
+          <p>I used small, focused changes rather than asking the coding agent to build large sections of the application at once.</p>
+          <h3>Explicit autonomy boundaries</h3>
+          <p>I established rules defining what the coding agent could do independently, what required approval and what it could never do.</p>
+          <p>For example, routine implementation tasks could proceed within the agreed scope, while dependency changes and configuration modifications required approval. Actions such as merging or pushing directly to the main branch were prohibited.</p>
+          <h3>Version control and review</h3>
+          <p>I used GitHub to manage branches, pull requests and implementation changes. Each pull request was scoped, reviewed and validated before merging.</p>
+                    <figure>
+            <img src="images/pxagent/github-template.png" width="2920" height="1676" loading="lazy"
+              alt="GitHub pull request template with a design checklist covering states, copy, accessibility and agent behaviour">
+            <figcaption>Every pull request used this template. The design checklist covers states, copy, accessibility and agent behaviour.</figcaption>
+          </figure>
+          <h3>Quality and accessibility</h3>
+          <p>Type checking, linting, tests and accessibility checks formed part of the review process. I also used screenshots and before-and-after comparisons to evaluate the implementation against the intended experience.</p>
+          <p>This approach allowed me to work effectively with AI-assisted development while maintaining ownership of design quality, implementation decisions and the overall system.</p>
+        </div>
+      </section>
+
+      <section id="prototype">
+        <p class="eyebrow">Prototype</p>
+        <h2>Building the working agent experience</h2>
+        <div class="prose">
+          <p>The prototype brought together the interaction model, agent behaviour and configuration workflow within the pipeline editor.
+          It was connected to a live agent, allowing the experience to be explored beyond predefined screen transitions.
+          The prototype was evaluated through a battery-pack cooling scenario involving 120 simulation runs, with the objective of predicting the surface temperature field and peak temperature.
+          <br />This provided a realistic context for examining how an engineer could interact with the agent while working through complex simulation data and ML configuration.
+          More importantly, building the experience in code allowed me to examine details that are difficult to validate through static designs alone:</p>
+          <ul>
+            <li>How the agent communicates its progress during multi-step execution.</li>
+            <li>How the interface responds to changing execution states.</li>
+            <li>How uncertainty and failures are communicated.</li>
+            <li>How proposed changes are reviewed before being applied.</li>
+            <li>How approval and undo mechanisms support user control.</li>
+            <li>How the experience behaves across different workflow stages.</li>
+          </ul>
+          <p>The prototype became a practical way to evaluate the relationship between agent behaviour, interface design and engineering implementation.</p>
+        </div>
+      </section>
+
+      <section id="outcomes">
+        <p class="eyebrow">Outcomes</p>
+        <h2>Outcomes and impact</h2>
+        <div class="prose">
+                  <figure>
+          <video controls muted playsinline preload="metadata" aria-label="Walkthrough of the working prototype: the agent plans, asks a decision, proposes a change and waits for approval" data-speed="1.5">
+            <source src="images/pxagent/prototype.mp4" type="video/mp4">
+          </video>
+          <figcaption>The working prototype, built on synthetic data.</figcaption>
+        </figure>
+          <p>The work contributed to the evolution of the agent experience across two different environments.</p>
+          <h3>IDE: Establishing the foundation for agent behaviour</h3>
+          <p>The original dedicated IDE extension was not adopted, as the team's technical direction evolved towards MCP-based agent integration within existing development environments.
+          However, the workflow exploration and behaviour model informed the team's subsequent agent development, which data scientists use within VS Code and Cursor.</p>
+          <h3>Platform: Bringing agent intelligence into the product</h3>
+          <p>The platform experience established a more guided interaction model for simulation engineers, bringing agent capabilities directly into the pipeline configuration workflow.
+          The work contributed to the development of the agent as part of the broader unification of AI Workbench and Simulation Workbench.</p>
+          <h3>Across both experiences: A reusable approach to agent design</h3>
+          <p>One of the most valuable outcomes was establishing a consistent behaviour model that could adapt across different users and surfaces.
+          The autonomy matrix provided a shared framework for engineering and design to reason about agent permissions, execution boundaries and user approvals.
+          Rather than designing isolated AI interactions, the work helped establish a more systematic approach to building agentic experiences within complex engineering products.</p>
+        </div>
+      </section>
+
+      <section id="reflections">
+        <p class="eyebrow">Reflections</p>
+        <h2>From screens to system behaviour</h2>
+        <div class="prose">
+          <p>This project reinforced an important shift in how I think about product design.</p>
+          <p>As software becomes increasingly agentic, the design challenge moves beyond defining interfaces and workflows. It involves understanding how intelligent systems reason, make decisions, interact with tools and operate within the boundaries of a larger product ecosystem.</p>
+          <p>The designer's role increasingly extends into defining system behaviour, autonomy, permissions, feedback mechanisms and the relationship between human judgement and machine execution.</p>
+          <p>It also changed how I approach the relationship between design and engineering.
+          Working directly in code and collaborating with AI engineers enabled me to test ideas earlier, understand implementation constraints and validate experiences through working systems rather than relying exclusively on design specifications.</p>
+          <p>For me, this is where design leadership and design engineering increasingly converge: shaping not just how intelligent products look and feel, but how they think, act and earn the trust of the people using them.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container bar">
+      <p>&copy; 2026 Ashwini Arumugam</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
+              <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

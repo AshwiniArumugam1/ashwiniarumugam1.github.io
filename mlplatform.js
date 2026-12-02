@@ -1,6 +1,6 @@
 // highlights the contents link for the section being read
 const links = document.querySelectorAll(".toc a");
-const sections = document.querySelectorAll(".content section");
+const sections = document.querySelectorAll(".hero, .content section");
 
 function highlight() {
   let current = sections[0];

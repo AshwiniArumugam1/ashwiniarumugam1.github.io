@@ -384,3 +384,88 @@ body.page-mlplatform {
   border: 0;
   border-radius: 4px;
 }
+
+/* Back to work link */
+.page-mlplatform header { background: #000; margin-bottom: 32px; }
+
+.page-mlplatform .text-link {
+  color: #e6e6e6;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.page-mlplatform .text-link:hover,
+.page-mlplatform .text-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hero: title on top, text left, image right */
+.page-mlplatform .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 48px;
+  align-items: start;
+  margin-bottom: 96px;
+}
+.page-mlplatform .hero > .eyebrow,
+.page-mlplatform .hero > h1 { grid-column: 1 / -1; }
+
+.page-mlplatform .hero .eyebrow {
+  margin: 0 0 16px;
+  color: #b3b3b3;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.page-mlplatform .hero h1 {
+  max-width: none;
+  margin: 0 0 48px;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.1;
+}
+.page-mlplatform .hero .lead {
+  margin-top: 0;
+  color: #e6e6e6;
+  font-size: 24px;
+  line-height: 1.4;
+}
+.page-mlplatform .hero dl { margin: 48px 0 0; }
+.page-mlplatform .hero dt {
+  margin-bottom: 4px;
+  color: #b3b3b3;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.page-mlplatform .hero dd {
+  margin: 0 0 32px;
+  color: #e6e6e6;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.page-mlplatform .hero figure { margin: 0; }
+.page-mlplatform .hero figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 0 30px rgba(139, 92, 246, 0.35); /* purple glow like your other pages */
+}
+
+@media (max-width: 900px) {
+  .page-mlplatform .hero { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+}
+
+.page-mlplatform .toc .eyebrow {
+  margin: 0 0 16px;
+  color: #b3b3b3;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

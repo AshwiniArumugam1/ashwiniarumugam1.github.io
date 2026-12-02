@@ -1,0 +1,88 @@
+/* About page. Load after styles.css */
+
+.page-about .container { max-width: 1100px; }
+.page-about header { margin-bottom: 64px; }
+.page-about h1 { margin: 0 0 24px; }
+.page-about h2 { margin: 0 0 24px; font-family: "Playfair Display", serif; font-size: clamp(26px, 4vw, 36px); font-weight: 500; line-height: 1.2; color: #222; }
+.page-about h3 { margin: 0 0 12px; font-size: 18px; font-weight: 500; color: #222; }
+.page-about p { max-width: 720px; font-size: 18px; line-height: 1.65; letter-spacing: 0.01em; }
+.page-about .eyebrow { margin: 0 0 16px; color: #666; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.page-about .lead { font-size: 22px; line-height: 1.55; }
+
+/* hero */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 64px;
+}
+.portrait { margin: 0; }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 12px; filter: grayscale(1); }
+
+.about-intro p { margin-bottom: 20px; }
+
+/* numbers */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 64px 0;
+  padding: 1px 0;
+  list-style: none;
+  background: #ddd;
+}
+.numbers li { padding: 32px 24px; background: #fff; }
+.numbers strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  color: #222;
+}
+.numbers span { color: #555; font-size: 16px; line-height: 1.4; }
+
+/* design engineering */
+.engineer {
+  margin: 96px 0;
+  padding: 48px;
+  background: #f6f5f9;
+  border-radius: 16px;
+}
+.engineer-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+.engineer p:last-child { margin-bottom: 0; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.skills li { padding: 8px 16px; border: 1px solid #c9c3d9; border-radius: 999px; background: #fff; color: #333; font-size: 15px; }
+
+/* highlights */
+.highlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.highlight-grid article { padding: 28px; border: 1px solid #ddd; border-radius: 12px; }
+.highlight-grid p { margin: 0; font-size: 16px; line-height: 1.6; color: #333; }
+.highlight-grid article:first-child { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .portrait { order: -1; max-width: 240px; }
+  .engineer { padding: 32px 24px; }
+  .engineer-grid,
+  .highlight-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .numbers { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* team photos */
+.team-photos { margin-top: 96px; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.photo-grid figure { margin: 0; }
+.photo-grid img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.photo-grid .wide { grid-column: 1 / -1; }
+@media (max-width: 600px) { .photo-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* photos side by side share one shape, so each pair lines up */
+.photo-grid figure:not(.wide) img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* company photo: keep the right edge, crop from the left */
+.photo-grid .align-right img { object-position: right center; }

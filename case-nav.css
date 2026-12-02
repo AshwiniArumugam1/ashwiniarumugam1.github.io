@@ -1,0 +1,49 @@
+/* Previous / next case study arrows (added by case-nav.js) */
+.case-arrow {
+  position: fixed;
+  top: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 96px;
+  margin-top: -48px;
+  color: var(--text);
+  opacity: 0.5;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.case-arrow-prev { left: 8px; }
+.case-arrow-next { right: 8px; }
+.case-arrow:hover,
+.case-arrow:focus-visible { opacity: 1; }
+.case-arrow-prev:hover { transform: translateX(-4px); }
+.case-arrow-next:hover { transform: translateX(4px); }
+
+/* keep the page content (and hero image) clear of the right arrow */
+@media (min-width: 1101px) {
+  .has-next-arrow .case-layout { padding-right: 80px; }
+}
+
+/* smaller screens: round buttons at the bottom corners so they don't cover text */
+@media (max-width: 1100px) {
+  .case-arrow {
+    top: auto;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    margin-top: 0;
+    border-radius: 50%;
+    background: rgba(27, 28, 30, 0.9);
+    border: 1px solid var(--line);
+    opacity: 0.9;
+  }
+  .case-arrow svg { width: 12px; height: 24px; }
+  .case-arrow-prev { left: 16px; }
+  .case-arrow-next { right: 16px; }
+  .case-arrow-prev:hover,
+  .case-arrow-next:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-arrow { transition: none; }
+}

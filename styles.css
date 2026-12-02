@@ -384,3 +384,17 @@ nav a[aria-current="page"] {
     border-color: #3a3a3f;
   }
 }
+
+/* Footer text stays small on every page. Page styles for paragraphs
+   (.page-case p, .page-about p) are more specific than "footer p" above,
+   so they were making the copyright line big. */
+footer p,
+.page-case footer p,
+.page-about footer p,
+.page-contact footer p {
+  max-width: none;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+}

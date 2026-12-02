@@ -9,31 +9,35 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="mlplatform.css" />
   <script src="mlplatform.js" defer></script>
+  <link rel="stylesheet" href="case-nav.css" />
+  <script src="case-nav.js" defer></script>
 </head>
 <body class="page-mlplatform">
   <header>
     <div class="container bar">
-      <a class="logo" href="index.html" aria-label="AA, Ashwini Arumugam home">AA</a>
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="work.html" aria-current="page">Work</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li>
-            <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
-              <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <a class="text-link" href="work.html"><span aria-hidden="true">&larr;</span> Back to work</a>
     </div>
   </header>
 
   <main class="container">
-    <div class="case-intro">
-      <p class="client">Seldon</p>
+  <section id="about" class="hero">      
+  <p class="eyebrow">Seldon</p>
       <h1>Machine Learning Model Serving, Monitoring and Management</h1>
-    </div>
+      <div>
+        <p class="lead">One unified experience for serving, monitoring and managing machine learning models</p>
+        <dl>
+          <dt>Role</dt>
+          <dd>Senior Product Designer &ndash; UX &amp; Insights</dd>
+          <dt>Scope</dt>
+          <dd>Discovery, Service design, Research, Prototype, Design system, User testing</dd>
+          <dt>Date</dt>
+          <dd>July 2023 &ndash; April 2025</dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="images/mlplatform/21bc6c_453f412ce81146ff8f119a0e32d702a6.png" alt="High fidelity design of the redesigned platform" width="1600" height="913">
+      </figure>
+    </section>
 
     <div class="layout">
       <div class="content">
@@ -511,8 +515,10 @@
       </section>
       </div>
 
-      <nav class="toc" aria-label="Contents">
+        <nav class="toc" aria-label="Contents">
+        <p class="eyebrow">Contents</p>
         <ul>
+          <li><a href="#about">About the project</a></li>
           <li><a href="#need">Discovering the need</a></li>
           <li><a href="#approach">Approach</a></li>
           <li><a href="#research">Empathise &amp; define</a></li>

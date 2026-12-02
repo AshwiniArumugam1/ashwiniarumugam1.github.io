@@ -1,0 +1,50 @@
+/* Contact page. Load after styles.css */
+
+.page-contact h1 { margin: 0 0 24px; }
+.page-contact .lead { max-width: 640px; font-size: 22px; line-height: 1.55; }
+
+.contact-list { margin: 48px 0 0; padding: 0; list-style: none; border-top: 1px solid #ddd; }
+.contact-list li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #ddd;
+}
+.contact-list .label { color: #666; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.contact-list .button { padding: 0; font-size: 20px; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .contact-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* email with a copy icon that appears on hover */
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.email { font-size: 20px; overflow-wrap: anywhere; user-select: all; }
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #551A8B;
+  cursor: pointer;
+  opacity: 0;                      /* hidden until the row is hovered */
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.email-row:hover .copy-button,
+.copy-button:focus-visible,
+.copy-button.is-copied { opacity: 1; }
+.copy-button:hover { background: #efeaf5; }
+.copy-button .icon-check { display: none; }
+.copy-button.is-copied .icon-copy { display: none; }
+.copy-button.is-copied .icon-check { display: block; }
+.copy-status { color: #666; font-size: 14px; }
+
+/* touch screens have no hover, so always show the icon there */
+@media (hover: none) { .copy-button { opacity: 1; } }

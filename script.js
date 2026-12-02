@@ -1,10 +1,16 @@
 const page = document.documentElement;
 const word = document.querySelector(".swap-word");
 
-// swapping words: the three lists must be in the same order
-const words = ["Designer", "Researcher", "Engineer", "Leader"];
-const holdTimes = [2000, 1000, 1000, 1000]; // how long each word stays
-const colors = ["#000000", "#525252", "#767676", "#551A8B"];
+// swapping words: the lists must be in the same order
+// the heading reads "Enterprise Product" + one of these
+const words = ["Designer", "Design Engineer", "Design Leader"];
+const holdTimes = [2000, 1000, 1000]; // how long each word stays
+// "Design" stays black. Only the text from this position on gets the colour
+// (the number is where the coloured part starts; "Design " is 7 characters)
+const colorFrom = [Infinity, 7, 7];
+const colors = ["#000000", "#0E7490", "#551A8B"]; // Designer, Engineer, Leader
+const loop = false; // false: stop on the last word. true: start again from the first
+
 // pauses for a number of milliseconds
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -33,15 +39,26 @@ async function typeElement(element, speed, step) {
 
 // types one word, waits, then moves to the next
 function typeWord(index, count) {
-  word.style.color = colors[index];
-  word.textContent = words[index].slice(0, count);
+  const typed = words[index].slice(0, count);
+  const start = colorFrom[index];
+  word.textContent = "";
+  word.style.color = "#000000";
+  word.append(typed.slice(0, start));
+  if (typed.length > start) {
+    const colored = document.createElement("span");
+    colored.style.color = colors[index];
+    colored.textContent = typed.slice(start);
+    word.append(colored);
+  }
 
   if (count < words[index].length) {
     setTimeout(() => typeWord(index, count + 1), 120);
-  } else {
-    const next = (index + 1) % words.length;
-    setTimeout(() => typeWord(next, 1), holdTimes[index]);
+  } else if (index < words.length - 1) {
+    setTimeout(() => typeWord(index + 1, 1), holdTimes[index]);
+  } else if (loop) {
+    setTimeout(() => typeWord(0, 1), holdTimes[index]);
   }
+  // otherwise this was the last word and it stays on screen
 }
 
 // the page load sequence, in order

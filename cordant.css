@@ -1,0 +1,162 @@
+/* Cordant case study. Load after styles.css and case-study.css */
+
+/* ---------- Flows: teams working in order ---------- */
+.flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.flow > li {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.flow > li:not(:last-child)::after {
+  content: "\2192"; /* arrow between steps */
+  position: absolute;
+  top: 20px;
+  right: -26px;
+  width: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+.flow h4 { margin: 0 0 4px; font-size: 17px; font-weight: 500; color: var(--text); }
+.flow .org { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.flow ul { margin: 0; padding: 0; list-style: none; }
+.flow li li { margin-bottom: 8px; font-size: 15px; line-height: 1.4; color: var(--text); }
+.flow .milestone { border-style: dashed; }
+.flow .milestone .org { margin-bottom: 0; }
+
+/* ---------- Product cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.cards article { padding: 24px; border: 1px solid var(--line); border-radius: 12px; }
+.cards h3 { margin: 0 0 8px; }
+.cards p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ---------- User groups ---------- */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.persona-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 12px;
+}
+.persona-grid h3 { margin: 24px 0 8px; }
+.persona-grid p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+
+/* ---------- Numbers ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 48px;
+  padding: 1px 0 0;
+  list-style: none;
+  background: var(--line); /* shows through the gaps as lines */
+}
+.stats li { padding: 28px 24px; background: var(--bg); }
+.stats strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+}
+.stats span { color: var(--muted); font-size: 15px; line-height: 1.4; }
+
+/* ---------- Design decisions ---------- */
+.decision { margin-top: 80px; }
+.decision > h3 { display: flex; align-items: baseline; gap: 16px; margin: 0 0 16px; font-size: 24px; }
+.decision .num { color: var(--muted); font-size: 15px; font-weight: 500; }
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 48px;
+  align-items: center;
+}
+.feature figure { margin: 0; }
+.feature p { margin: 0 0 16px; font-size: 18px; line-height: 1.7; }
+.feature ul { margin: 0; padding-left: 20px; list-style: disc; }
+.feature li { margin-bottom: 12px; font-size: 18px; line-height: 1.7; }
+.feature figure img { border: 0; border-radius: 12px; }
+
+.note { margin-top: 16px; color: var(--muted); font-size: 14px; letter-spacing: 0.04em; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .flow { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow > li::after { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .feature { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .persona-grid,
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .flow { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* decisions 3 and 4 side by side */
+.decision-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 80px;
+}
+.decision-pair .decision { margin-top: 0; }
+.decision-pair p,
+.decision-pair li { font-size: 18px; line-height: 1.7; }
+.decision-pair ul { margin: 0; padding-left: 20px; list-style: disc; }
+.decision-pair li { margin-bottom: 12px; }
+@media (max-width: 900px) {
+  .decision-pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .decision-pair .decision { margin-top: 64px; }
+}
+
+/* full-width screenshot */
+.full { margin-top: 80px; }
+.full img { border: 0; border-radius: 12px; }
+
+/* button text readable on the dark page */
+.page-cordant .button,
+.page-cordant .button:visited { color: var(--text); }
+
+/* ---------- Baker Hughes teal instead of purple ---------- */
+.page-cordant {
+  --teal: #02bc94;      /* green used in the Cordant product */
+  --teal-light: #3fd8b0; /* lighter, easier to read on the dark page */
+}
+.page-cordant .hero figure img {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.22),
+    0 0 30px rgba(2, 188, 148, 0.35); /* teal glow */
+}
+.page-cordant .toc a[aria-current="location"] {
+  border-left-color: var(--teal-light);
+  color: var(--teal-light);
+}
+.page-cordant a:focus-visible { outline-color: var(--teal-light); }
+
+/* NDA line at the very bottom of the page */
+.note.nda { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; letter-spacing: 0.02em; }

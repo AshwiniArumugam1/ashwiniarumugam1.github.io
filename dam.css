@@ -1,0 +1,105 @@
+/* Digital Asset Management case study. Load after styles.css and case-study.css */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.cards article { padding: 24px; border: 1px solid var(--line); border-radius: 12px; }
+.cards h3 { margin: 0 0 16px; }
+.cards p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+.cards strong { color: var(--text); font-weight: 500; }
+
+/* five modules */
+.modules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: module;
+}
+.modules li {
+  counter-increment: module;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.modules li::before {
+  content: counter(module);
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.modules h3 { margin: 0 0 8px; }
+.modules p { margin: 0; font-size: 16px; line-height: 1.6; }
+.modules li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.subhead { margin: 64px 0 16px; }
+.kpis { margin: 0; padding-left: 20px; list-style: disc; }
+.kpis li { margin-bottom: 12px; font-size: 18px; line-height: 1.7; }
+
+.research-personas { margin-top: 64px; }
+
+/* images */
+.full { margin: 56px 0 0; }
+.full img { display: block; width: 100%; height: auto; border: 0; border-radius: 12px; }
+.full a { display: block; }
+.full figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; letter-spacing: 0.02em; }
+
+/* hero shows the top of the tall screens image */
+.page-dam .hero figure img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 0 30px rgba(204, 0, 0, 0.3);
+}
+
+/* Target red accent */
+.page-dam { --red: #cc0000; --red-light: #ff6b61; }
+.page-dam .toc a[aria-current="location"] { border-left-color: var(--red-light); color: var(--red-light); }
+.page-dam a:focus-visible { outline-color: var(--red-light); }
+
+.note.nda { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; letter-spacing: 0.02em; }
+
+@media (max-width: 900px) {
+  .cards, .modules { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* KPI tiles */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 32px 0 0;
+  padding: 1px 0 0;
+  list-style: none;
+  background: var(--line);
+}
+.metrics li { padding: 28px 24px; background: var(--bg); }
+.metrics .group { display: block; margin-bottom: 16px; color: var(--muted); font-size: 14px; letter-spacing: 0.04em; }
+.metrics strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text);
+}
+.metrics li > span:last-child { color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 600px) { .metrics { grid-template-columns: minmax(0, 1fr); } }
+
+/* hero: show the screens, not the "wireframes" title at the top of the image */
+.page-dam .hero figure { overflow: hidden; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 0 30px rgba(204, 0, 0, 0.3); }
+.page-dam .hero figure img {
+  box-shadow: none;
+  border-radius: 0;
+  object-position: 50% 16%;   /* moves the crop below the title */
+  transform: scale(1.15);     /* zooms in on the screens, trimming the card edges */
+  transform-origin: 50% 0;
+}
