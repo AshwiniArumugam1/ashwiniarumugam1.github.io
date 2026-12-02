@@ -8,7 +8,7 @@ const holdTimes = [2000, 1000, 1000]; // how long each word stays
 // "Design" stays black. Only the text from this position on gets the colour
 // (the number is where the coloured part starts; "Design " is 7 characters)
 const colorFrom = [Infinity, 7, 7];
-const colors = ["#000000", "#0E7490", "#551A8B"]; // Designer, Engineer, Leader
+const colors = ["", "#4FC3D9", "#B794E6"]; // Designer, Engineer, Leader (light colours for the dark page)
 const loop = false; // false: stop on the last word. true: start again from the first
 
 // pauses for a number of milliseconds
@@ -42,7 +42,7 @@ function typeWord(index, count) {
   const typed = words[index].slice(0, count);
   const start = colorFrom[index];
   word.textContent = "";
-  word.style.color = "#000000";
+  word.style.color = ""; // "Design" uses the normal text colour
   word.append(typed.slice(0, start));
   if (typed.length > start) {
     const colored = document.createElement("span");
