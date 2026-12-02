@@ -1,0 +1,87 @@
+/* Dark theme for Home, Work, About and Contact. Load after the other CSS.
+   Same colours as the case study pages. Change them here. */
+
+.page-home,
+.page-work,
+.page-about,
+.page-contact {
+  --bg: #1b1c1e;
+  --panel: #232427;   /* slightly lighter boxes */
+  --text: #e4e2dd;
+  --muted: #a5a39d;
+  --line: #36373a;
+  --accent: #c3a6ee;  /* lighter purple, readable on dark */
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* header and footer */
+.page-home header, .page-work header, .page-about header, .page-contact header,
+.page-home footer, .page-work footer, .page-about footer, .page-contact footer {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* headings and navigation */
+.page-home h1, .page-work h1, .page-about h1, .page-contact h1,
+.page-about h2, .page-about h3,
+.page-work .case-text h2 { color: var(--text); }
+
+.page-home nav a, .page-work nav a, .page-about nav a, .page-contact nav a { color: var(--muted); }
+.page-home nav a:hover, .page-work nav a:hover, .page-about nav a:hover, .page-contact nav a:hover,
+.page-home nav a:focus-visible, .page-work nav a:focus-visible, .page-about nav a:focus-visible, .page-contact nav a:focus-visible,
+.page-home nav a[aria-current="page"], .page-work nav a[aria-current="page"],
+.page-about nav a[aria-current="page"], .page-contact nav a[aria-current="page"] { color: var(--text); }
+
+.page-home .logo, .page-work .logo, .page-about .logo, .page-contact .logo {
+  color: var(--text);
+  border-color: var(--text);
+}
+.page-home .linkedin img, .page-work .linkedin img,
+.page-about .linkedin img, .page-contact .linkedin img {
+  /* black icon becomes grey, the same as the menu text. Lower the 0.65 to make it darker */
+  filter: invert(1) brightness(0.65);
+}
+.page-home .linkedin:hover img, .page-work .linkedin:hover img,
+.page-about .linkedin:hover img, .page-contact .linkedin:hover img,
+.page-home .linkedin:focus-visible img, .page-work .linkedin:focus-visible img,
+.page-about .linkedin:focus-visible img, .page-contact .linkedin:focus-visible img { filter: invert(1); } /* white on hover */
+
+/* links */
+.page-home .button, .page-work .button, .page-about .button, .page-contact .button { color: var(--accent); }
+
+/* home: latest work cards */
+.page-home .projects a { color: var(--text); }
+.page-home .projects span { color: var(--muted); }
+.page-home .projects img { border-color: var(--line); background: var(--panel); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
+
+/* work */
+.page-work .case img { border-color: var(--line); }
+@media (min-width: 701px) and (min-height: 500px) and (prefers-reduced-motion: no-preference) {
+  /* browser frame is dark for every screenshot */
+  .page-work .is-active .case.is-current img,
+  .page-work .is-active .case.is-current img.dark {
+    background-color: #2b2b2f;
+    border-color: #3a3a3f;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* about */
+.page-about .eyebrow { color: var(--muted); }
+.page-about .numbers { background: var(--line); }
+.page-about .numbers li { background: var(--bg); }
+.page-about .numbers strong { color: var(--text); }
+.page-about .numbers span { color: var(--muted); }
+.page-about .engineer { background: var(--panel); }
+.page-about .skills li { border-color: var(--line); background: var(--bg); color: var(--text); }
+.page-about .highlight-grid article { border-color: var(--line); }
+.page-about .highlight-grid p { color: var(--text); }
+
+/* contact */
+.page-contact .contact-list,
+.page-contact .contact-list li { border-color: var(--line); }
+.page-contact .contact-list .label,
+.page-contact .copy-status { color: var(--muted); }
+.page-contact .copy-button { color: var(--accent); }
+.page-contact .copy-button:hover { background: var(--panel); }
