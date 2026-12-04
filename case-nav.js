@@ -8,6 +8,7 @@
     { href: "mlplatform.html", title: "Machine Learning Platform" },
     { href: "trueye.html", title: "Video Surveillance Platform" },
     { href: "dam.html", title: "Digital Asset Management" },
+    { href: "refrigerant.html", title: "Refrigerant Leak Management" },
   ];
 
   const current = location.pathname.split("/").pop() || "index.html";
