@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Case study presentation | Ashwini Arumugam</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="presentation.css" />
+  <script src="presentation.js" defer></script>
+</head>
+<body>
+  <header class="deck-bar">
+    <button class="deck-home" type="button" data-home aria-label="Back to the project list">
+      <span aria-hidden="true">&larr;</span> Projects
+    </button>
+    <nav class="deck-crumbs-wrap" aria-label="Breadcrumb"><ol class="deck-crumbs" id="deck-crumbs"></ol></nav>
+    <p class="deck-where" id="deck-where" aria-live="polite"></p>
+  </header>
+
+  <main id="deck" class="deck" aria-label="Case study presentation">
+    <noscript><p class="deck-noscript">This presentation needs JavaScript. Please turn it on and reload.</p></noscript>
+  </main>
+
+  <nav class="deck-nav" aria-label="Slide navigation">
+    <button class="deck-arrow deck-prev" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 48" width="24" height="48" aria-hidden="true" focusable="false"><path d="M20 2 4 24l16 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="deck-progress" id="deck-progress" role="presentation"></div>
+    <button class="deck-arrow deck-next" type="button" aria-label="Next slide">
+      <svg viewBox="0 0 24 48" width="24" height="48" aria-hidden="true" focusable="false"><path d="M4 2l16 22L4 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+
+  <div class="deck-zoom" id="deck-zoom" hidden>
+    <button type="button" class="deck-zoom-close" aria-label="Close image">&times;</button>
+    <img alt="" />
+  </div>
+</body>
+</html>
