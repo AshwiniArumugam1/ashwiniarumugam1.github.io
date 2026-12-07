@@ -646,7 +646,7 @@ function introHTML() {
   ).join("");
   return `<div class="intro-left">
       <h1>Hi, I&rsquo;m <strong>Ashwini</strong></h1>
-      <p class="sub">Enterprise Product Designer</p>
+      <p class="sub">Product Designer</p>
     </div>
     <div class="intro-right">
       <ol class="timeline">${items}</ol>

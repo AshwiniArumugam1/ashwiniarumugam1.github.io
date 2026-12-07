@@ -2,7 +2,7 @@ const page = document.documentElement;
 const word = document.querySelector(".swap-word");
 
 // swapping words: the lists must be in the same order
-// the heading reads "Enterprise Product" + one of these
+// the heading reads "Product" + one of these
 const words = ["Designer", "Design Engineer", "Design Leader"];
 const holdTimes = [2000, 1000, 1000]; // how long each word stays
 // "Design" stays black. Only the text from this position on gets the colour
