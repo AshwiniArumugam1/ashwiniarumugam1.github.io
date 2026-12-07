@@ -85,3 +85,5 @@
 .page-contact .copy-status { color: var(--muted); }
 .page-contact .copy-button { color: var(--accent); }
 .page-contact .copy-button:hover { background: var(--panel); }
+
+.case-company { color: var(--muted); }
