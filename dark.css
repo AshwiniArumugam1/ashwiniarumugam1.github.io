@@ -87,3 +87,17 @@
 .page-contact .copy-button:hover { background: var(--panel); }
 
 .case-company { color: var(--muted); }
+
+/* contact page: links in the same blue as "Lead Product Designer" */
+.page-contact .contact-list .button, .page-contact .copy-button { color: #81A2FC; }
+
+/* about and contact: header matches Experience and Work (no underline on the current page) */
+.page-about header nav a[aria-current="page"], .page-contact header nav a[aria-current="page"] { text-decoration: none; }
+.page-about header, .page-contact header { margin-bottom: 24px; }
+
+/* about and contact: header, content and footer fade in together */
+@media (prefers-reduced-motion: no-preference) {
+  .page-about header, .page-about main, .page-about footer,
+  .page-contact header, .page-contact main, .page-contact footer { animation: page-show 0.9s ease-in-out both; }
+}
+@keyframes page-show { from { opacity: 0; } to { opacity: 1; } }
