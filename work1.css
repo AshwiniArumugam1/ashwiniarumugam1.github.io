@@ -1,0 +1,64 @@
+/* work1.html: one project per row, image and text alternating. Load after styles1.css and dark.css. */
+.work-list { margin: 48px 0 0; padding: 0; list-style: none; }
+.work-list li { margin: 0 0 32px; }
+.work-list a { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: center; padding: 80px 32px; border: 1px solid transparent; border-radius: 24px; color: inherit; text-decoration: none; transition: background-color 0.2s, border-color 0.2s; }
+.work-list a:hover, .work-list a:focus-visible { background: var(--panel); border-color: var(--line); }
+.work-list img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.work-list li:nth-child(even) a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.work-list li:nth-child(even) img { order: 2; }
+.work-list h2 { margin: 0 0 12px; font-size: 32px; font-weight: 500; line-height: 1.2; color: var(--text); }
+.work-list p { margin: 0 0 16px; font-size: 16px; line-height: 1.6; letter-spacing: normal; color: var(--muted); }
+.work-list .work-meta strong { color: var(--text); font-weight: 500; }
+.work-list .work-outcome { padding-top: 16px; border-top: 1px solid var(--line); color: var(--text); }
+.work-list .work-outcome span { display: block; margin-bottom: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.work-list .work-link { margin: 0; color: #81A2FC; font-weight: 500; }
+@media (max-width: 800px) {
+  .work-list a, .work-list li:nth-child(even) a { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
+  .work-list li:nth-child(even) img { order: 0; }
+}
+/* tall screenshot: keep it in line with the other cards */
+.work-list a[href="refrigerant.html"] img { width: auto; max-width: 100%; max-height: 420px; justify-self: center; }
+
+/* Baker Hughes: wider image column, so the image is taller */
+@media (min-width: 801px) {
+  .work-list a[href="cordant.html"] { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 32px; padding: 80px 24px; }
+}
+
+/* AI Workbench: near-square screenshot, limit its height */
+.work-list a[href="aiengineering.html"] img { width: auto; max-width: 100%; max-height: 600px; justify-self: center; }
+
+/* Digital Asset Management: tall collage, limit its height */
+.work-list a[href="dam.html"] img { width: auto; max-width: 100%; max-height: 420px; justify-self: center; }
+
+/* Machine Learning Platform: tall screenshot, limit its height */
+.work-list a[href="mlplatform.html"] img { width: auto; max-width: 100%; max-height: 420px; justify-self: center; }
+
+/* Video Surveillance: same image height as Baker Hughes, without cropping */
+.work-list a[href="trueye.html"] img { aspect-ratio: 2400 / 1355; object-fit: contain; background: #111; }
+@media (min-width: 801px) {
+  .work-list a[href="trueye.html"] { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 32px; padding: 80px 24px; }
+}
+
+/* Machine Learning Platform: bigger image, less vertical padding so the card keeps its height (520 + 30 + 30 = 420 + 80 + 80) */
+@media (min-width: 801px) {
+  .work-list a[href="mlplatform.html"] { padding-top: 30px; padding-bottom: 30px; }
+  .work-list a[href="mlplatform.html"] img { max-height: 520px; }
+}
+
+/* Compliance & Regulatory: narrower image column, so the text sits further left */
+@media (min-width: 801px) {
+  .work-list a[href="refrigerant.html"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Back to top: appears at the top of the screen once the user scrolls */
+.back-to-top { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); font-size: 14px; text-decoration: none; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.back-to-top.is-visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { border-color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Work page: header loads with the content, no slide */
+@media (prefers-reduced-motion: no-preference) {
+  header, main, footer { animation: page-show 0.9s ease-in-out both; }
+}

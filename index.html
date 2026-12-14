@@ -5,92 +5,224 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ashwini Arumugam | Portfolio</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" />
+  <link rel="stylesheet" href="styles1.css" />
   <link rel="stylesheet" href="dark.css" />
-  <script>
-    // runs before the page is drawn, so content can start hidden
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("animate");
-    }
-    // show everything if a script error occurs
-    window.addEventListener("error", (event) => {
-      if (event.message) document.documentElement.classList.remove("animate");
-    });
-  </script>
-  <script src="script.js" defer onerror="document.documentElement.classList.remove('animate')"></script>
+  <link rel="stylesheet" href="back-to-top.css" />
 </head>
 <body class="page-home">
         <header>
         <div class="container bar">
-         <a class="logo" href="index.html" aria-label="AA, Ashwini Arumugam home">AA</a>
          <nav aria-label="Main">
          <ul>
+         <li><a href="index.html" aria-current="page">Experience</a></li>
          <li><a href="work.html">Work</a></li>
          <li><a href="about.html">About</a></li>
          <li><a href="contact.html">Contact</a></li>
-         <li>
+         </ul>
+         </nav>
          <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
            <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
          </a>
-         </li>
-         </ul>
-         </nav>
-        </div> 
+        </div>
         </header>
         <main class="container">
-            <h1 aria-label="Product Designer, Product Design Engineer and Product Design Leader">
-            Product <span class="swap-word">Designer</span>
-            </h1>
-            <p class="intro">Hi! I'm Ashwini Arumugam,</p>
-            <p class="intro">I’m a senior product design leader specialising in complex platforms, AI-driven workflows and enterprise products. I shape products from 0–1 through to scale, bringing together product strategy, user research and systems thinking to make complex technical and data-heavy workflows intuitive and useful.</p> 
-            <p class="intro">With a background spanning backend development, product design and coded prototyping, I work hands-on alongside product and engineering, from defining early concepts and product direction to prototyping and front-end implementation. I bridge design and technology to turn challenging problems into cohesive, scalable product experiences.</p>
-        <section class="work">
-         <h2>Latest work</h2>
-         <ul class="projects">
-          <li>
-             <a href="aiengineering.html">
-             <img src="images/ai-platform.png" alt="Exploratory data analysis">
-             <h3>AI Engineering Platform</h3>
-             <span>AI and Agentic platform</span>
-             <span class="company">PhysicsX</span>
-             </a>
-          </li>
-          <li>
-             <a href="mlplatform.html">
-             <img src="images/ml-platform.png" alt="product dashboard page">             
-             <h3>Machine Learning Platform</h3>
-             <span>ML Model Deployment &amp; Monitoring</span>
-             <span class="company">Seldon</span>
-             </a>
-          </li>
-          <li>
-             <a href="cordant.html">
-             <img class="fit-whole" src="images/cordant.png" alt="Predictive analysis landing page">             
-             <h3>Industrial Asset Management</h3>
-             <span>Predictive Data for Industrial Customers</span>
-             <span class="company">Baker Hughes</span>
-             </a>
-          </li>
+            <div class="hero-name">
+            <h1>Ashwini Arumugam</h1>
+            <p>Lead Product Designer</p>
+            </div> 
+            <div class="hero-paragraph">
+            <p class="intro">12 years designing complex, technical products for engineering users </br>across AI, agentic systems, machine learning and industrial asset management. </br>I lead design teams, shape 0-1 products and prototype in code. With a background in backend engineering, I help teams align on what's worth building.</p>
+            </div>
+            <section class="work">
+  <div class="work-head">
+    <h2>Latest work</h2>
+    <a href="work.html">View all</a>
+  </div>
+  <ul class="projects">
+    <li>
+      <a href="aiengineering.html">
+        <img src="images/ai-engineering/aititle-study.png" alt="Exploratory data analysis">
+        <div class="card-text">
+          <p class="card-company">PhysicsX</p>
+          <h3>AI Engineering Platform</h3>
+          <p class="card-desc">Strategy, concept and design, including the agent-driven workflows engineers use.</p>
+          <p class="card-stat">Used across semiconductors, manufacturing and automobile industries to build and train large physics models.</p>
+          <p class="card-link">View case study →</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a href="mlplatform.html">
+        <img src="images/ml-platform.png" alt="Product dashboard page">
+        <div class="card-text">
+          <p class="card-company">Seldon</p>
+          <h3>Deploying and monitoring ML models</h3>
+          <p class="card-desc">Design for a machine learning platform that takes models from development to production.</p>
+          <p class="card-stat">50% increase in model deployments from the UI. Installation time reduced from 6 months to under a week.</p>
+          <p class="card-link">View case study →</p>
+        </div>
+      </a>
+    </li>
+    <li class="wide">
+      <a href="cordant.html">
+        <img class="fit-whole" src="images/cordant/cordant-enterprise-dashboard.png" alt="Cordant enterprise dashboard showing asset health and condition risk">
+        <div class="card-text">
+          <p class="card-company">Baker Hughes</p>
+          <h3>Integrated Asset Management</h3>
+          <p class="card-desc">Led a global design team on an industrial asset performance management platform that uses predictive models.</p>
+          <p class="card-stat">Secured BP as the first customer and launched the product.</p>
+          <p class="card-link">View case study →</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</section>
+
+        <section class="toolkit" aria-labelledby="toolkit-title">
+          <h2 id="toolkit-title">Toolkit</h2>
+          <ul>
+            <li>
+              <h3>End-to-end product design</h3>
+              <p>From early concepts and product direction through to prototyping and front-end implementation, for complex, data-heavy products.</p>
+            </li>
+            <li>
+              <h3>AI and agentic workflows</h3>
+              <p>Designing agent-driven workflows that help engineers work with complex AI tools.</p>
+            </li>
+            <li>
+              <h3>Prototyping in code</h3>
+              <p>Coded prototypes that test ideas early, backed by a background in backend engineering.</p>
+            </li>
+            <li>
+              <h3>Design leadership</h3>
+              <p>Leading design teams, including a global team working on an industrial asset performance platform.</p>
+            </li>
+            <li>
+              <h3>Workshops</h3>
+              <p>Leading ideation sessions, design thinking workshops, card sorting exercises and design sprints with cross-functional teams.</p>
+            </li>
+            <li>
+              <h3>Success metrics</h3>
+              <p>Defining success metrics to track progress, measure impact and adjust strategies based on real-time feedback.</p>
+            </li>
+            <li>
+              <h3>Developer experience</h3>
+              <p>Designing the IDE experience and installation journey, so developers can get set up and start building.</p>
+            </li>
+            <li>
+              <h3>Complex engineering tools</h3>
+              <p>Making dense tools for simulation, machine learning and industrial asset data clearer and easier to use.</p>
+            </li>
           </ul>
-         </section>
+        </section>
+        <section class="career" aria-labelledby="career-title">
+          <h2 id="career-title">Career</h2>
+          <ol>
+            <li>
+              <p class="career-dates">2025 – 2026</p>
+              <h3>PhysicsX</h3>
+              <p class="career-role">Senior Product Designer</p>
+              <p>Designed PX Agent and AI Workbench, and led the unification of three products into one platform.</p>
+            </li>
+            <li>
+              <p class="career-dates">2023 – 2025</p>
+              <h3>Seldon Technologies</h3>
+              <p class="career-role">Senior Product Designer</p>
+              <p>One-person design team for a machine learning platform. Design improvements led to over 50% more model deployments.</p>
+            </li>
+            <li>
+              <p class="career-dates">2022 – 2023</p>
+              <h3>Baker Hughes</h3>
+              <p class="career-role">Staff UX Interaction Designer</p>
+              <p>Owned design of 3 core industrial products and grew the design team from 2 to 6.</p>
+            </li>
+            <li>
+              <p class="career-dates">2018 – 2022</p>
+              <h3>Target Corporation</h3>
+              <p class="career-role">Senior Product Designer</p>
+              <p>Led design of an in-house video surveillance tool, deployed across 1,800+ stores.</p>
+            </li>
+            <li>
+              <p class="career-dates">2016 – 2018</p>
+              <h3>Freelance</h3>
+              <p class="career-role">User Experience Designer</p>
+              <p>Conceptualised and designed a mobile app for auto care services.</p>
+            </li>
+            <li>
+              <p class="career-dates">2014 – 2016</p>
+              <h3>Exilant Technologies</h3>
+              <p class="career-role">Senior User Experience Designer</p>
+              <p>Designed an SAP testing tool, an iPad assessment app for Manipal and a website for Renaissance Holdings.</p>
+            </li>
+            <li>
+              <p class="career-dates">2006 – 2013</p>
+              <h3>TCS and IBM</h3>
+              <p class="career-role">IT Consultant</p>
+              <p>Backend development for insurance and healthcare clients.</p>
+            </li>
+          </ol>
+        </section>
+        <section class="expertise" aria-labelledby="expertise-title">
+          <h2 id="expertise-title">Products &amp; tools</h2>
+          <div>
+            <h2>Industries</h2>
+            <ul>
+              <li>AI &amp; Engineering Simulation</li>
+              <li>Energy, Oil &amp; Gas</li>
+              <li>Industrial Asset Performance Management</li>
+              <li>Retail &amp; eCommerce</li>
+              <li>IoT &amp; Surveillance Systems</li>
+              <li>Compliance &amp; Regulatory</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Products</h2>
+            <ul>
+              <li>AI Workbench</li>
+              <li>Agent Configuration Assistant</li>
+              <li>Machine Learning Platform</li>
+              <li>Asset Performance Management</li>
+              <li>Video Surveillance Platform</li>
+              <li>Digital Asset Management</li>
+              <li>Refrigerant Leak Management</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Design tools</h2>
+            <ul>
+              <li>Figma, Adobe XD</li>
+              <li>FigJam, Miro</li>
+              <li>Useberry, OptimalSort</li>
+              <li>UserTesting.com</li>
+              <li>Mixpanel, Google Analytics</li>
+              <li>Notion, Jira, Aha</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Build</h2>
+            <ul>
+              <li>Claude Code, MCP Agent</li>
+              <li>VS Code, GitHub</li>
+              <li>HTML, CSS</li>
+              <li>JavaScript</li>
+              <li>React, TypeScript</li>
+            </ul>
+          </div>
+        </section>
         </main>
        <footer>
         <div class="container bar"> 
           <p>&copy; 2026 Ashwini Arumugam</p>
-          <nav aria-label="Footer">
-          <ul>
-          <li><a href="work.html">Work</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li>
-          <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
-           <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
-          </a>
-          </li>
-          </ul>
-          </nav>
           </div>
        </footer>
-    </body>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+  <script>
+    // show the button once the page has been scrolled
+    const toTop = document.querySelector('.back-to-top');
+    const toggleToTop = () => toTop.classList.toggle('is-visible', window.scrollY > 200);
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    toggleToTop();
+  </script>
+</body>
 </html>

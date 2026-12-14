@@ -86,3 +86,13 @@
 
 /* company photo: keep the right edge, crop from the left */
 .photo-grid .align-right img { object-position: right center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.page-about) { scroll-behavior: smooth; }
+}
+
+/* hero: laid out like a card (centred, even space around it) but with no box */
+@media (min-width: 901px) {
+  .page-about main.container { max-width: 1128px; } /* whole page shares one centred column */
+  .about-hero { padding: 48px 0; }
+}

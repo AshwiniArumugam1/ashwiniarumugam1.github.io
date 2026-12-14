@@ -10,23 +10,22 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="about.css" />
   <link rel="stylesheet" href="dark.css" />
+  <link rel="stylesheet" href="back-to-top.css" />
 </head>
 <body class="page-about">
   <header>
     <div class="container bar">
-      <a class="logo" href="index.html" aria-label="AA, Ashwini Arumugam home">AA</a>
       <nav aria-label="Main">
         <ul>
+          <li><a href="index.html">Experience</a></li>
           <li><a href="work.html">Work</a></li>
           <li><a href="about.html" aria-current="page">About</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li>
-            <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
-              <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
-            </a>
-          </li>
         </ul>
       </nav>
+      <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
+        <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
+      </a>
     </div>
   </header>
 
@@ -140,19 +139,15 @@
   <footer>
     <div class="container bar">
       <p>&copy; 2026 Ashwini Arumugam</p>
-      <nav aria-label="Footer">
-        <ul>
-          <li><a href="work.html">Work</a></li>
-          <li><a href="about.html" aria-current="page">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li>
-            <a class="linkedin" href="https://www.linkedin.com/in/ashwiniarumugam/" target="_blank" rel="noopener noreferrer">
-              <img src="images/linkedin.png" alt="LinkedIn (opens in a new tab)" width="24" height="24">
-            </a>
-          </li>
-        </ul>
-      </nav>
     </div>
   </footer>
+  <a class="back-to-top" href="#top">Back to top ↑</a>
+  <script>
+    // show the button once the page has been scrolled
+    const toTop = document.querySelector('.back-to-top');
+    const toggleToTop = () => toTop.classList.toggle('is-visible', window.scrollY > 200);
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    toggleToTop();
+  </script>
 </body>
 </html>
