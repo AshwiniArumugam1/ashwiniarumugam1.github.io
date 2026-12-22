@@ -237,3 +237,6 @@
 .diagram.users .node { border: none; }
 .diagram.users .user-cards .node.user { padding: 0; }
 .diagram.users .node.agent.shared { margin-top: 32px; }
+
+/* ---------- Autonomy levels: no shading, border strength only ---------- */
+.lvl-1, .lvl-2, .lvl-3, .lvl-4, .lvl-5 { background: none; }
