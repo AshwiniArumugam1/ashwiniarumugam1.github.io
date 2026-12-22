@@ -231,7 +231,8 @@
 .diagram.opp .steps li::before { content: none; }
 
 /* ---------- Users diagram: plainer, no track line or box borders ---------- */
-.diagram.users .spectrum { display: flex; justify-content: space-between; gap: 24px; }
+.diagram.users .spectrum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; text-align: left; }
+@media (max-width: 700px) { .diagram.users .spectrum { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 .diagram.users .track { display: none; }
 .diagram.users .node { border: none; }
 .diagram.users .user-cards .node.user { padding: 0; }
