@@ -229,3 +229,10 @@
 .diagram.opp .node.agent + .node.user { margin-top: 28px; }
 .diagram.opp .chip { border: none; }
 .diagram.opp .steps li::before { content: none; }
+
+/* ---------- Users diagram: plainer, no track line or box borders ---------- */
+.diagram.users .spectrum { display: flex; justify-content: space-between; gap: 24px; }
+.diagram.users .track { display: none; }
+.diagram.users .node { border: none; }
+.diagram.users .user-cards .node.user { padding: 0; }
+.diagram.users .node.agent.shared { margin-top: 32px; }
