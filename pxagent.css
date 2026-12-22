@@ -6,7 +6,7 @@
 /* ---------- PX Agent diagrams ---------- */
 /* colour meanings, used in every diagram on this page */
 .page-agent {
-  --agent: #8b5cf6;    /* purple: the agent (same as the hero image glow) */
+  --agent: #81A2FC;    /* blue: the agent */
   --chip-bg: #2b2b2f;  /* grey: sources of knowledge (from the browser frame in styles.css) */
   --chip-line: #3a3a3f;
 }
@@ -45,7 +45,7 @@
   border-radius: 12px;
 }
 .node.user  { border-color: var(--muted); }
-.node.agent { border-color: var(--agent); background: rgba(139, 92, 246, 0.12); }
+.node.agent { border-color: var(--agent); background: rgba(129, 162, 252, 0.12); }
 .node-title { font-size: 16px !important; font-weight: 500; line-height: 1.4 !important; }
 
 /* chips for knowledge sources */
@@ -78,7 +78,7 @@
 .legend li { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .key { width: 12px; height: 12px; border: 1px solid; border-radius: 3px; }
 .key.tool  { border-color: var(--chip-line); background: var(--chip-bg); }
-.key.agent { border-color: var(--agent); background: rgba(139, 92, 246, 0.3); }
+.key.agent { border-color: var(--agent); background: rgba(129, 162, 252, 0.3); }
 .key.user  { border-color: var(--muted); }
 
 /* ---------- Users: two cards on one scale ---------- */
@@ -166,7 +166,7 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-  /* ---------- Autonomy matrix: purple gets stronger as the agent needs more permission ---------- */
+  /* ---------- Autonomy matrix: blue gets stronger as the agent needs more permission ---------- */
 .diagram-intro { max-width: 770px !important; margin: -16px 0 32px !important; color: var(--muted); font-size: 16px !important; }
 .levels {
   display: grid;
@@ -178,11 +178,11 @@
 }
 .levels li { padding: 16px; border: 1px solid; border-radius: 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .levels strong { display: block; margin-bottom: 8px; color: var(--text); font-weight: 500; }
-.lvl-1 { border-color: rgba(139, 92, 246, 0.25); background: rgba(139, 92, 246, 0.04); }
-.lvl-2 { border-color: rgba(139, 92, 246, 0.4);  background: rgba(139, 92, 246, 0.1); }
-.lvl-3 { border-color: rgba(139, 92, 246, 0.55); background: rgba(139, 92, 246, 0.18); }
-.lvl-4 { border-color: rgba(139, 92, 246, 0.75); background: rgba(139, 92, 246, 0.28); }
-.lvl-5 { border-color: var(--agent);             background: rgba(139, 92, 246, 0.45); }
+.lvl-1 { border-color: rgba(129, 162, 252, 0.25); background: rgba(129, 162, 252, 0.04); }
+.lvl-2 { border-color: rgba(129, 162, 252, 0.4);  background: rgba(129, 162, 252, 0.1); }
+.lvl-3 { border-color: rgba(129, 162, 252, 0.55); background: rgba(129, 162, 252, 0.18); }
+.lvl-4 { border-color: rgba(129, 162, 252, 0.75); background: rgba(129, 162, 252, 0.28); }
+.lvl-5 { border-color: var(--agent);             background: rgba(129, 162, 252, 0.45); }
 
 /* level badge inside the table */
 .lvl { display: inline-block; padding: 2px 10px; border: 1px solid; border-radius: 999px; color: var(--text); font-size: 13px; white-space: nowrap; }
@@ -209,4 +209,14 @@
   height: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+/* ---------- Blue instead of purple on this page ---------- */
+.hero figure img {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.22),
+    0 0 30px rgba(129, 162, 252, 0.35);   /* blue glow */
+}
+.toc a[aria-current="location"] {
+  border-left-color: #81A2FC;
+  color: #81A2FC;
 }
