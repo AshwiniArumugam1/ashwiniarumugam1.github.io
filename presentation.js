@@ -376,7 +376,7 @@ const PROJECTS = [
         rows: [
           { label: "Design POCs", steps: [
             { img: "collab-puzzle.png", h: "Business &amp; Sales Team", orgs: "Baker Hughes, Accenture", items: ["Requirements Gathering", "Stakeholder Interviews"] },
-            { img: "collab-design.png", h: "Design", orgs: "Baker Hughes", items: ["Design POCs", "Market Study", "High fidelity prototypes", "Fast fail approach"], next: { img: "collab-target.png", t: "BP Deal Sign", s: "1 to 6 Designers" } },
+            { img: "collab-design.png", h: "Design", orgs: "Baker Hughes", items: ["Design POCs", "Market Study", "High fidelity prototypes", "Fast fail approach"], next: { t: "BP Deal Sign", s: "1 to 6 Designers" } },
             { img: "collab-research.png", h: "Research Team", orgs: "Baker Hughes", items: ["Customer Research", "Usability Testing"] },
           ] },
           { label: "Asset Strategy, Process Optimisation, Emissions Management", steps: [
