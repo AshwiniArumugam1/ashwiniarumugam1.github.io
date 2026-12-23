@@ -200,4 +200,5 @@
 }
 
 .dk-cases { gap: clamp(16px, 2vw, 28px); }
-.dk-cases img { aspect-ratio: 4 / 3; }
+.dk-cases img { aspect-ratio: 652 / 432; } /* crops the white strip under each screenshot */
+.dark-panel + h3 { margin-top: 112px; }
