@@ -26,122 +26,14 @@ const CD_IMG = IMG + "cordant/";
 const FIG = IMG + "physicsx-deck/";
 const ml = (id) => `${ML}21bc6c_${id}.png`;
 
-const PROJECTS = [
+const PROJECTS = window.PROJECTS_OVERRIDE || [
   {
     key: "physicsx",
     org: "PhysicsX",
     name: "AI Engineering Platform and Agents",
     when: "April 2025 &ndash; October 2026",
     what: "One platform for simulation, AI and design, plus agents that guide pipeline configuration.",
-    slides: [
-      { layout: "titlepage", crumb: ["AI Engineering Platform"], title: "AI Engineering Platform", lead: "PhysicsX is a London-based engineering AI company that builds large physics models, AI trained on physical simulation data, along with software to simulate and optimise physical systems, helping industries like aerospace, automotive, semiconductors design products far faster than traditional simulation allows.", flow: {"nodes": [{"name": "Simulation Workbench", "sub": "CAD, CFD, Solvers, Meshers", "out": "Simulation data"}, {"name": "AI Workbench", "sub": "Preprocessing, Modelling, Evaluation", "out": "Large Physics Model, Transformed data"}, {"name": "Design Workbench", "sub": "Optimisation, Experimental Data", "out": "Large Physics Model, Transformed data"}]} },
-      { layout: "titlepage", crumb: ["AI Workbench"], title: "AI Workbench", points: ["A machine learning platform for building and training large physics models.", "For data scientists and ML engineers", "Import, preprocess, train, evaluate, deploy", "Components connected into pipelines, via IDE or UI"], flow: {"nodes": [{"name": "Simulation Workbench", "sub": "CAD, CFD, Solvers, Meshers", "out": "Simulation data"}, {"name": "AI Workbench", "sub": "Preprocessing, Modelling, Evaluation", "out": "Large Physics Model, Transformed data", "design": {"label": "Design", "text": "Pipeline Builder Experience<br>Exploratory Data Analysis &ndash; Visualisations"}, "active": true}, {"name": "Design Workbench", "sub": "Optimisation, Experimental Data", "out": "Large Physics Model, Transformed data"}]} },
-      { layout: "detail", crumb: ["AI Workbench"], title: "AI Workbench", lead: "Machine learning platform to build and train large physics models.<br>Interface: IDE (VSCode, JupyterHub) and UI",
-        sections: [{ h: "Design", p: "Kedro to Kubeflow migration:<br>Machine Learning Pipelines, Orchestration, Infrastructure" }, { h: "Technology", p: "Research, Product Roadmap<br>User Journey Map, Personas<br>Figma, Design System" }],
-        media: [{ src: FIG + "03-aiw-screen.jpg", alt: "AI Workbench run screen with metrics, data distribution and sample table" }] },
-      { layout: "figma", src: FIG + "04-aiw-research.jpg", alt: "AI Workbench research board", crumb: ["AI Workbench", "Research"] },
-      { layout: "figma", src: FIG + "05-aiw-journey-map.jpg", alt: "AI Workbench user journey map", pan: true, crumb: ["AI Workbench", "User Journey Map"] },
-      { layout: "figma", src: FIG + "07-aiw-personas-focus.jpg", alt: "Persona detail", tall: true, crumb: ["AI Workbench", "Personas"] },
-      { layout: "figma", src: FIG + "aiw-tool-map.png", alt: "Context: how the old tools (Kedro, Cosmos, Argo, MLflow, KServe, CLI/SDK, Flux) were connected, and how the new platform (Kubeflow, PX custom components, AI Workbench) connects them", crumb: ["AI Workbench", "Tool map"] },
-      { layout: "section", crumb: ["AI Workbench", "Kedro to Kubeflow"], title: "Kedro to Kubeflow",
-        points: ["Kedro: an open-source Python framework for building reproducible, modular data science pipelines.", "Kubeflow: an open-source platform for running machine learning workflows on Kubernetes."] },
-      { layout: "compare", crumb: ["AI Workbench", "Kubeflow adoption"], title: "From Kubeflow to AI Workbench", lead: "The same jobs, before and after, from browsing workspaces to creating a run.",
-        left: "Kubeflow", right: "What I designed",
-        pairs: [
-          { h: "Browsing workspaces", l: FIG + "cmp-dc-kubeflow.png", la: "Kubeflow's Notebooks list with a blue sidebar and icon actions", r: FIG + "cmp-dc-aiw.png", ra: "The AI Workbench Development centre listing workspaces in the dark PhysicsX interface" },
-          { h: "Creating a workspace", l: FIG + "cmp-ws-kubeflow.png", la: "Kubeflow's New notebook form, a long form with a blue sidebar", r: FIG + "cmp-ws-aiw.png", ra: "The AI Workbench Create workspace screen in the dark PhysicsX interface" },
-          { h: "Building a pipeline", l: FIG + "cmp-pl-kubeflow.png", la: "Kubeflow's pipeline graph view", r: FIG + "cmp-pl-aiw.png", ra: "The AI Workbench pipeline DAG with a component's details open" },
-          { h: "Reviewing experiments", l: FIG + "cmp-ex-kubeflow.png", la: "Kubeflow's Experiments list with expandable rows", r: FIG + "cmp-ex-aiw.png", ra: "The AI Workbench pipeline Experiments tab listing experiments with their recent run results" },
-          { h: "Creating a run", l: FIG + "cmp-run-kubeflow.png", la: "Kubeflow's run details page", r: FIG + "cmp-run-aiw.png", ra: "The AI Workbench Create run screen with the configuration in YAML" }
-        ] },
-      { layout: "section", crumb: ["AI Workbench", "Kubeflow to Temporal"], title: "Kubeflow to Temporal",
-        points: ["Temporal: an open-source orchestration platform for running long-running workflows reliably, with automatic retries and recovery after failures."] },
-      { layout: "figma", src: FIG + "09-aiw-mockups.jpg", alt: "AI Workbench initial mockups", rows: [
-          [{ src: FIG + "eda1.jpg", r: 0.936, alt: "EDA mockup: data distribution scatter with sample table and field plots" }, { src: FIG + "eda2.jpg", r: 0.741, alt: "EDA mockup: data distribution with histogram" }, { src: FIG + "eda3.jpg", r: 0.925, alt: "EDA mockup: loss curves and prediction against ground truth" }],
-          [{ src: FIG + "eda4.jpg", r: 1.028, alt: "EDA mockup: evaluation with prediction against ground truth" }, { src: FIG + "eda5.jpg", r: 0.606, alt: "EDA mockup: evaluation with field comparison and error distribution" }]
-        ], tall: true, edaIntro: { h: "Exploratory data analysis on outputs" }, intro: { h: "New features introduced", items: [
-          { h: "Dynamic form-based configuration" }
-        ] }, crumb: ["AI Workbench", "Initial Mockups"] },
-      { layout: "shots", crumb: ["AI Workbench", "Run review"], media: [
-        { src: IMG + "ai-engineering/aiedamovie-web.mov", video: true, speed: 1.5, alt: "Screen recording of the AI Workbench run screen: reviewing outliers, comparing geometry and viewing distribution plots" }
-      ] },
-      { layout: "pr3", crumb: ["AI Workbench", "Outcome"], title: "Outcome", lead: "From scattered ML tools to one platform people can reason about.",
-        principles: [
-          { tag: "Research", h: "One shared picture", p: "Under 12 user interviews, generative studies and observations became personas, journeys and a tool map used across product, engineering and design." },
-          { tag: "Pipeline", h: "Pipeline builder", p: "Components connect into an end-to-end training pipeline, configured through dynamic forms instead of YAML." },
-          { tag: "Analysis", h: "Exploratory data analysis", p: "Explore each run visually, compare runs side by side, and let the system flag outliers." }
-        ] },
-      { layout: "titlepage", crumb: ["Configuration Agent"], title: "Configuration Agent", points: ["An agent that turns what an engineer wants into a model-training configuration, in the IDE and the platform.", "Reads data and run results, explains problems, applies fixes", "Autonomy set by cost and reversibility", "Nothing irreversible without explicit confirmation"], flow: {"nodes": [{"name": "Simulation Workbench", "sub": "CAD, CFD, Solvers, Meshers", "out": "Simulation data"}, {"name": "AI Workbench", "sub": "Preprocessing, Modelling, Evaluation", "out": "Large Physics Model, Transformed data", "design": {"label": "Design", "text": "Configuration assistant &ndash; Agent"}, "active": true}, {"name": "Design Workbench", "sub": "Optimisation, Experimental Data", "out": "Large Physics Model, Transformed data"}], "loop": "Active learning loop"} },
-      { layout: "detail", crumb: ["Configuration Agent"], title: "Agent", lead: "Describe the goal. The agent proposes the configuration, and the engineer reviews and guides.",
-        sections: [{ h: "Technology", p: "Agentic Systems,<br>MCP Claude, Models" }, { h: "Design", p: "From \"how do I configure this?\" to \"what am I trying to achieve?\" Behaviours, autonomy levels, workflows, actions and recovery, across the IDE and the UI." }],
-        media: [{ src: FIG + "20-agent-screen.jpg", alt: "Configuration Agent in the preprocessor component, showing the layer, its input and a before and after preview" }] },
-      { layout: "challenge", crumb: ["Configuration Agent", "Design challenge"], title: "Design challenge", lead: "How might we move from exposing configuration to helping engineers make decisions?",
-        before: { h: "Users had to understand the system before they could use it.", p: "Engineers needed to understand pipeline definitions, schemas, parameters and technical documentation to configure machine-learning workflows.", q: ["What do I configure?", "Why does this choice matter?", "Is the pipeline right?"] },
-        after: { h: "Users could collaborate with an agent to build and configure pipelines.", p: "Instead of navigating complex configuration independently, engineers could describe their goals, get contextual guidance and progressively delegate tasks to an agent.", q: ["Describe goals", "Contextual guidance", "Delegate progressively"] } },
-      { layout: "tiers", crumb: ["Configuration Agent", "Agent autonomy"], title: "Designing the right level of agent autonomy", lead: "A tiered framework, set by how risky and how reversible an action is, and by how confident the agent is, based on evidence such as a similar configuration that worked before or passed validation.",
-        tiers: [
-          { h: "Act and show", p: "Low risk, easy to undo and the agent is confident. It acts, shows what it did, and offers an undo.", agent: 90 },
-          { h: "Propose and wait", p: "The middle cases. It proposes and waits, or only acts if the change can be reversed.", agent: 50 },
-          { h: "Ask first, or stop", p: "High risk: it asks first, however confident it sounds, because an agent can be fluent and wrong. If it cannot proceed safely, it stops.", agent: 10 }
-        ],
-        considered: ["The risk and consequences of the agent getting it wrong", "Confidence grounded in evidence, not tone", "Explaining what it will change, why, and where it is unsure", "Undo for anything it does alone", "Levels that shift as the agent proves reliable"] },
-      { layout: "pr3", crumb: ["Configuration Agent", "Agent behaviour"], title: "Designing for understanding and control", lead: "People needed to understand what the agent was doing, evaluate its decisions and step in when necessary.",
-        principles: [
-          { h: "Understand what it is doing", sub: "Making actions and decisions visible", p: "Users can see what the agent is doing and what it changed. When it acts on its own, it shows what it did, with an undo.", icon: "transparency" },
-          { h: "Evaluate its decisions", sub: "Enough to make a real decision", p: "When it asks, it explains what it is about to change, why, and where it is not sure, instead of just asking for a click to approve.", icon: "adaptability" },
-          { h: "Intervene when necessary", sub: "Control stays with the person", p: "For a simulation engineer who may not know the preprocessing steps, the agent takes the lead, with stronger guardrails: validation checks, easy undo and clear results to review.", icon: "autonomy" }
-        ] },
-      { layout: "environments", crumb: ["Configuration Agent", "Beyond the chat interface"],
-        envs: [
-          { ratio: 1.4, src: IMG + "pxagent/ide-yaml.png", alt: "The AI Workbench assistant in VS Code recommending a point based preprocessing path, with the pipeline YAML open on the right", h: "IDE experience", p: "Supporting engineers within their existing development environment." },
-          { ratio: 1.277, src: IMG + "pxagent/pxagent-hero.png", alt: "The Preprocessor component in the platform with the Config AI Assistant panel showing a sample preview", h: "Platform experience", p: "Bringing agent capabilities into the visual workflow for users working directly in the platform." }
-        ],
-        considered: ["Consistent agent behaviour across interfaces", "Context shared between the IDE and the platform", "How engineers inspect and validate agent actions", "Where the agent appears in the workflow", "How much technical complexity to expose"] },
-      { layout: "proto", crumb: ["Configuration Agent", "Making it real"], title: "Making the experience real",
-        lead: "I wasn't only designing what an AI agent might look like. I worked between product design and engineering to explore how it should behave, interact and operate in a real product.",
-        steps: [
-          { h: "Set the principles and interaction model", p: "Experience principles and how engineers and the agent work together." },
-          { h: "Explored behaviour in design prototypes", p: "Agent behaviour and workflows, tested before any code." },
-          { h: "Built coded React and TypeScript prototypes", p: "The ideas became working, interactive software." },
-          { h: "Connected them to a live agent", p: "Real responses, uncertainty and approvals, not scripted screens." },
-          { h: "Refined with engineers", p: "Explored technical feasibility together and reshaped the experience." }
-        ],
-        shots: [
-          { src: IMG + "pxagent/trust-decision.png", alt: "VS Code with an accessibility test on the left and the coded prototype on the right, showing a decision card asking whether to keep or drop run-099", cap: "A decision card in the live prototype, beside the automated test that checks its accessibility." },
-          { src: IMG + "pxagent/trust-plan.png", alt: "VS Code with the ChangeActions component code on the left and the prototype on the right, showing the agent's plan with step states and a proposed change card with Reject and Approve", cap: "The agent's plan and proposed change, beside the component code behind Reject and Approve." },
-          { src: IMG + "pxagent/github-template.png", alt: "GitHub pull request template with a design checklist covering states, copy, accessibility and agent behaviour", cap: "Every pull request used this template, with a design checklist for states, copy, accessibility and agent behaviour." }
-        ] },
-      { layout: "shots", crumb: ["Configuration Agent", "Building the working agent experience"], media: [
-        { src: IMG + "pxagent/prototype.mp4", video: true, speed: 1.5, alt: "Screen recording of the working prototype: the agent plans, asks a decision, proposes a change and waits for approval" }
-      ] },
-      { layout: "pr3", crumb: ["Configuration Agent", "Outcome"], title: "Outcome", lead: "The work shaped how the agent evolved across two different environments.",
-        principles: [
-          { tag: "IDE", h: "Foundation for agent behaviour", p: "The dedicated IDE extension was not adopted, as the team moved to MCP-based integration within existing tools. The workflow exploration and behaviour model still informed the agent data scientists now use in VS Code and Cursor." },
-          { tag: "Platform", h: "Agent intelligence in the product", p: "A more guided interaction model for simulation engineers, bringing the agent into pipeline configuration. It fed the agent's development as AI Workbench and Simulation Workbench were unified." },
-          { tag: "Across both", h: "A reusable approach to agent design", p: "One behaviour model that adapts across users and surfaces. The autonomy matrix gave engineering and design a shared way to reason about permissions, execution boundaries and approvals." }
-        ] },
-      { layout: "titlepage", crumb: ["Unified Platform"], title: "Unified Platform", points: ["One platform for simulation, model training and design optimisation.", "For simulation engineers", "Brings Simulation, AI and Design Workbench together", "Simulation &rarr; model &rarr; optimisation, as an active learning loop"], ba: {
-        before: [{ icon: "db", h: "Simulation engineer", p: "Generates data" }, { icon: "model", h: "Data scientist", p: "Trains models" }, { icon: "opt", h: "Design engineer", p: "Optimises" }],
-        after: { h: "Unified engineering platform", steps: "Simulation &rarr; Model training &rarr; Design optimisation &rarr; Active learning", tag: "End-to-end workflow" }
-      } },
-      { layout: "detail", crumb: ["Unified Platform"], title: "Unified Platform", lead: "Simulation +<br>Model training +<br>Design Optimisation =<br>Active learning loop",
-        sections: [{ h: "Technology", p: "Temporal, Workestrator, GitHub<br>Concepts, Primitives, Terminologies" }, { h: "Design", p: "Build platform vision, Research, Design direction, User Journey Map, Personas, Coded prototypes, PRs" }],
-        media: [{ src: IMG + "ai-engineering/aititle.png", alt: "Unified Platform pipeline run screen showing the pipeline steps, run history and run details" }] },
-      { layout: "figma", src: FIG + "15-up-vision.jpg", alt: "Unified Platform vision: end-to-end user journey", pan: true, panWidth: 2200, crumb: ["Unified Platform", "Platform vision"] },
-      { layout: "figma", src: IMG + "ai-engineering/platformjourney2-hd.png", alt: "Platform user journey map: the most common path through a simulation and AI modelling workflow, grounded in research sessions", pan: true, panWidth: 2000, crumb: ["Unified Platform", "User journey map"] },
-      { layout: "shots", crumb: ["Unified Platform", "Platform vision"], media: [
-        { src: IMG + "ai-engineering/aiuserjourneymovie.mov", video: true, alt: "Screen recording of the detailed platform user journey in Notion" }
-      ] },
-      { layout: "shots", crumb: ["Unified Platform"], media: [
-        { src: IMG + "ai-engineering/aiprototypemovie.mp4", video: true, speed: 1.5, marks: [{ t: 60, label: "1", name: "Jump to the first point in the video" }, { t: 108, label: "2", name: "Jump to the second point in the video" }], alt: "Screen recording of the Unified Platform prototype" }
-      ] },
-      { layout: "pr3", crumb: ["Unified Platform", "Outcome"], title: "Outcome", lead: "Building the vision of no handoff: one workflow, end to end.",
-        principles: [
-          { tag: "Vision", h: "Platform vision", p: "Defined the ICP and the end-to-end vision as a user journey, with touchpoints and pain points, and tested it with customers." },
-          { tag: "Workflow", h: "One workflow, no handoff", p: "One workflow across IDE and UI for each user group, agreed with product and engineering as one shared model." },
-          { tag: "Foundations", h: "Shared research and design system", p: "A shared research repo that answers user questions grounded in research, and design system components that work across the platform." }
-        ] },
-    ],
+    slides: [], // filled from presentation-outcome.js (OUTCOME_SLIDES)
   },
 
   {
@@ -327,7 +219,7 @@ const PROJECTS = [
     org: "Baker Hughes &middot; Cordant",
     name: "Industrial Asset Management",
     when: "March 2022 &ndash; April 2023",
-    what: "Industrial asset strategy, process optimisation and emission for oil and gas.",
+    what: "Asset strategy, process optimisation and emission for oil and gas.",
     slides: [
       {
         layout: "split", wide: true, eyebrow: "Baker Hughes &middot; Cordant", title: "Industrial Asset Management",
@@ -463,6 +355,42 @@ function flowHTML(f) {
   return `<div class="flowwrap"><div class="flow${f.loop ? " has-loop" : ""}">${nodes}${loop}</div></div>`;
 }
 
+function pinsHTML(s, c) {
+  const w = c.x1 - c.x0, h = c.y1 - c.y0;
+  return s.pins.map((p, i) => `<span class="an-pin" style="left:${(((p.x - c.x0) / w) * 100).toFixed(2)}%;top:${(((p.y - c.y0) / h) * 100).toFixed(2)}%" aria-hidden="true">${i + 1 + (s.start || 0)}</span>`).join("");
+}
+function pxMock() {
+  const layers = ["Preprocessing input", "Decimate surface", "Downsample", "Embedding", "Field statistics", "Function transform", "Merge surfaces", "Point cloud", "Point data", "Pressure drop", "Stack field", "Split data", "Preprocessing output"]
+    .map((l, i) => `<li class="${i === 1 ? "on" : ""}"><em>${i + 1}</em><span>${l}</span></li>`).join("");
+  const node = (t, d, on) => `<div class="pxm-node${on ? " on" : ""}"><b>${t}</b><span>${d}</span><small>Updated 2025-03-03 11:45:50</small></div>`;
+  const yaml = [["k", "preprocessing:"], ["k i1", 'input_format: <q>"obj"</q>'], ["k i1", 'output_format: <q>"mesh"</q>'], ["", ""], ["k i1", "steps:"], ["k i2", 'step: <q>"load_geometry"</q>'], ["k i2", "options:"], ["k i3", "validate_geometry: <t>true</t>"], ["", ""], ["k i1", '- step: <q>"decimate_surface"</q>'], ["k i2", "options:"], ["k i3", 'method: <q>"quadric_edge_collapse"</q>'], ["k i3", "target_reduction: <n>0.8</n>"], ["k i3", "preserve_topology: <t>true</t>"], ["k i3", "preserve_boundaries: <t>true</t>"], ["k i3", "max_error: <n>0.001</n>"], ["k i3", "max_iterations: <n>10</n>"], ["k i3", "compact_result: <t>true</t>"], ["", ""], ["k i1", '- step: <q>"export"</q>'], ["k i2", "options:"], ["k i3", 'path: <q>"processed/simplified.obj"</q>'], ["k i3", 'format: <q>"obj"</q>']]
+    .map(([c, t]) => `<div class="${c}">${t || "&nbsp;"}</div>`).join("");
+  return `<div class="pxm"><div class="pxm-hd"><b class="pxm-logo">&raquo; PHYSICS X</b><span class="pxm-crumb">Duct Optimization &nbsp;-&nbsp; Disc surface temperature &nbsp;-&nbsp; Preprocessing</span><i class="pxm-btn">Save &amp; Continue</i></div>
+  <div class="pxm-body"><div class="pxm-pipe"><a>Hide nodes</a><div class="pxm-start">Start</div>${node("Setup", "Define pipeline objectives")}${node("Data", "Import data for analysis, ensuring consistency and quality.")}${node("Preprocessing", "Prepare and clean data for analysis, ensuring consistency and quality.", true)}</div>
+  <div class="pxm-layers"><div class="pxm-top"><span class="pxm-search"></span></div><h4>Layers <i>&middot;&middot;&middot;</i></h4><ol>${layers}</ol></div>
+  <div class="pxm-main"><div class="pxm-top"><b>Preprocessing component</b><span class="pxm-r">Preview output<label><i class="pxm-cb"></i>Yaml</label></span></div>
+  <div class="pxm-cols"><div class="pxm-form"><h5>Decimate surface</h5>
+  <label>*Input mesh</label><div class="pxm-in">Data from importer</div>
+  <label>*Method</label><div class="pxm-in pxm-sel">edge_collapse</div>
+  <label>Reduction percentage</label><div class="pxm-slider"><span>0</span><div><i></i><u></u></div><span>100%</span></div><div class="pxm-pct">50%</div>
+  <label>Output</label><div class="pxm-in">outputpath/tempstorage.obj</div>
+  <div class="pxm-chk"><i class="pxm-cb"></i>Preserve normals</div>
+  <a class="pxm-link">Hide advanced parameters</a>
+  <label>min_triangle_count</label><div class="pxm-in pxm-unit">1<span>int</span></div>
+  <label>maximum_error</label><div class="pxm-in pxm-unit">0.001<span>length units</span></div>
+  <div class="pxm-chk2"><span class="pxm-chk"><i class="pxm-cb"></i>Preserve topology</span><span class="pxm-chk"><i class="pxm-cb"></i>Preserve boundaries</span></div></div>
+  <div class="pxm-yaml">${yaml}</div></div></div></div></div>`;
+}
+function annotCrop(s) {
+  const c = s.crop || { x0: 0, y0: 0, x1: 1, y1: 1 };
+  const w = c.x1 - c.x0, h = c.y1 - c.y0;
+  const ar = (w * s.w) / (h * s.h);
+  const pins = s.pins.map((p, i) => `<span class="an-pin" style="left:${(((p.x - c.x0) / w) * 100).toFixed(2)}%;top:${(((p.y - c.y0) / h) * 100).toFixed(2)}%" aria-hidden="true">${i + 1 + (s.start || 0)}</span>`).join("");
+  const imgStyle = `width:${(100 / w).toFixed(3)}%;height:${(100 / h).toFixed(3)}%;left:${((-c.x0 / w) * 100).toFixed(3)}%;top:${((-c.y0 / h) * 100).toFixed(3)}%`;
+  if (s.mock) return `<div class="an-crop an-mock" style="aspect-ratio:${ar.toFixed(4)};--ar:${ar.toFixed(4)}">${pxMock()}${pinsHTML(s, c)}</div>`;
+  return `<div class="an-crop" style="aspect-ratio:${ar.toFixed(4)};--ar:${ar.toFixed(4)}"><img src="${s.src}" alt="${s.alt}" style="${imgStyle}" loading="lazy" decoding="async">${pins}</div>`;
+}
+
 function slideHTML(s) {
   if (s.layout === "titlepage") {
     const pts = s.points ? `<ol class="points">${s.points.map((p) => `<li>${p}</li>`).join("")}</ol>` : "";
@@ -480,6 +408,60 @@ function slideHTML(s) {
       <div class="ba-after"><span class="ba-ico">${ico.flow}</span><strong>${s.ba.after.h}</strong><span>${s.ba.after.steps}</span><em>${s.ba.after.tag}</em></div>
     </div></div>` : "";
     return `<div class="copy"><h1>${s.title}</h1>${lead}${pts}</div>${ba || flowHTML(s.flow)}`;
+  }
+  if (s.layout === "ledger") {
+    const head = s.cols.map((c) => `<span>${c}</span>`).join("");
+    const rows = s.rows.map((r, i) => `<div class="lg-row"><div class="lg-ch"><span class="lg-n">${i + 1}</span><small>${r.k}</small><strong>${r.h}</strong></div><div class="lg-chips">${r.skills.map((x) => `<span>${x}</span>`).join("")}</div><p>${r.cust}</p><p>${r.co}</p></div>`).join("");
+    return `<div class="lg"><p class="fin-k">${s.kicker}</p><h2 class="fin-t lg-t">${s.title}</h2><div class="lg-head"><span></span>${head}</div>${rows}</div>`;
+  }
+  if (s.layout === "finale") {
+    const steps = s.steps.map((st, i) => `<div class="fin-step s${i}"><span class="fin-n">${i + 1}</span><small>${st.k}</small><h3>${st.h}</h3><p>${st.p}</p></div>`).join("");
+    return `<div class="fin"><p class="fin-k">${s.kicker}</p><h2 class="fin-t">${s.title}</h2><div class="fin-steps">${steps}</div></div>`;
+  }
+  if (s.layout === "thesis") {
+    const kick = s.kicker ? `<p class="dkicker">${s.kicker}</p>` : "";
+    const meta = s.meta ? `<dl class="th-meta">${s.meta.map((m) => `<div><dt>${m.k}</dt><dd>${m.v}</dd></div>`).join("")}</dl>` : "";
+    if (s.anatomy) {
+      const a = s.anatomy;
+      const row = a.pipeline.map((c, i) => `${i ? '<span class="an2-arr" aria-hidden="true">&rarr;</span>' : ""}<div class="an2-comp${c.on ? " on" : ""}"><strong>${c.h}</strong><span>${c.v}</span></div>`).join("");
+      const tiles = a.parts.map((t) => `<div class="an2-tile${t.on ? " on" : ""}"><strong>${t.h}</strong><span>${t.p}</span>${t.items ? `<ul>${t.items.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`).join("");
+      return `<div class="copy">${kick}<h1${s.small ? ' class="th-sm"' : ""}>${s.title}</h1><p class="lead">${s.subtitle}</p>${meta}</div><figure class="th-viz th-ba"><div class="an2"><p class="ba-l">Pipeline</p><div class="an2-row">${row}</div><p class="ba-l">Inside one component</p><div class="an2-tiles">${tiles}</div><div class="an2-agent"><span></span><span></span><em>${a.agent}</em></div></div></figure>`;
+    }
+    if (s.ba) {
+      const bi = {
+        db: '<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="9" ry="3.5"/><path d="M7 8v8c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V8M7 16v8c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-8"/></svg>',
+        model: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="8" cy="23" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="24" cy="9" r="3"/><circle cx="24" cy="23" r="3"/><path d="M10.6 10.5l2.8 3.6M10.6 21.5l2.8-3.6M18.6 14.1l2.8-3.6M18.6 17.9l2.8 3.6"/></svg>',
+        opt: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l-8 21M16 5l8 21M11 19h10"/><circle cx="16" cy="5" r="2"/></svg>',
+        flow: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="18" width="9" height="9" rx="2"/><path d="M9.5 14v4.5a2 2 0 0 0 2 2H18"/></svg>'
+      };
+      const baHtml = `<div class="ba">
+      <p class="ba-l">Before</p>
+      <div class="ba-before">${s.ba.before.map((b, i) => `${i ? '<span class="ba-arrow" aria-hidden="true">&rarr;</span>' : ""}<div class="ba-step"><span class="ba-ico">${bi[b.icon]}</span><strong>${b.h}</strong><span>${b.p}</span></div>`).join("")}</div>
+      <p class="ba-l">After</p>
+      <div class="ba-after"><span class="ba-ico">${bi.flow}</span><strong>${s.ba.after.h}</strong><span>${s.ba.after.steps}</span><em>${s.ba.after.tag}</em></div>
+    </div>`;
+      return `<div class="copy">${kick}<h1${s.small ? ' class="th-sm"' : ""}>${s.title}</h1><p class="lead">${s.subtitle}</p>${meta}</div><figure class="th-viz th-ba">${baHtml}</figure>`;
+    }
+    return `<div class="copy">${kick}<h1${s.small ? ' class="th-sm"' : ""}>${s.title}</h1><p class="lead">${s.subtitle}</p>${meta}</div><figure class="th-viz"><img${s.round ? ' class="th-round"' : ""} src="${s.image}" alt="${s.alt}" decoding="async"></figure>`;
+  }
+  if (s.layout === "loop") {
+    const nodes = s.nodes.map((n, i) => `<div class="lp-node"><small>0${i + 1}</small><h3>${n.h}</h3><p>${n.p}</p></div>${i < s.nodes.length - 1 ? '<i class="lp-arr" aria-hidden="true"></i>' : ""}`).join("");
+    return `<div class="ch-head"><h2>${s.title}</h2><p class="ch-lead">${s.lead}</p></div>
+      <div class="lp"><div class="lp-row">${nodes}</div><div class="lp-back" aria-hidden="true"><span>${s.back}</span></div></div>`;
+  }
+  if (s.layout === "annot") {
+    const list = s.pins.map((p, i) => `<li><span class="an-n">${i + 1}</span><div><strong>${p.h}</strong><span>${p.p}</span></div></li>`).join("");
+    return `<div class="ch-head"><h2>${s.title}</h2>${s.lead ? `<p class="ch-lead">${s.lead}</p>` : ""}</div>
+      <div class="an-row"><ol class="an-list">${list}</ol><figure class="an-fig">${annotCrop(s)}</figure></div>`;
+  }
+  if (s.layout === "annotcar") {
+    const scrollFig = (p) => `<div class="an-scrollwrap"><div class="an-scroller" tabindex="0" role="region" aria-label="${p.alt}. Scroll to explore."><div class="an-inner" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.src}" alt="${p.alt}" decoding="async" draggable="false">${p.pins.map((q, n) => `<span class="an-pin" style="left:${(q.x * 100).toFixed(2)}%;top:${(q.y * 100).toFixed(2)}%" aria-hidden="true">${n + 1 + (p.start || 0)}</span>`).join("")}</div></div><span class="an-hint" aria-hidden="true">Scroll to explore</span></div>`;
+    const page = (p, i) => `<div class="ac-page${p.scroll ? " ac-scroll" : ""}${i === 0 ? " on" : ""}"><div class="ac-copy"><h2>${p.title}</h2>${p.lead ? `<p class="ac-lead">${p.lead}</p>` : ""}<ol class="an-list">${p.pins.map((q, n) => `<li><span class="an-n">${n + 1 + (p.start || 0)}</span><div><strong>${q.h}</strong><span>${q.p}</span></div></li>`).join("")}</ol></div><figure class="an-fig">${p.scroll ? scrollFig(p) : annotCrop(p)}</figure></div>`;
+    return `<div class="ac" data-i="0"><div class="ac-stage">${s.pages.map(page).join("")}</div><div class="ac-nav"><button type="button" class="ac-btn" data-d="-1" aria-label="Previous screen">&#8592;</button><span class="ac-count">1 / ${s.pages.length}</span><button type="button" class="ac-btn" data-d="1" aria-label="Next screen">&#8594;</button></div></div>`;
+  }
+  if (s.layout === "kubeflow") {
+    const pts = s.points.map((p) => `<p class="sec-p">${p}</p>`).join("");
+    return `<div class="kf-band"><div class="kf-copy"><h2>${s.title}</h2>${pts}</div><figure class="kf-fig"><div class="kf-lanes">${s.lanes.map((l) => `<section class="kf-lane kf-${l.kind}"><h3>${l.h}</h3><div class="kf-row">${l.items.map((it) => it.op ? `<span class="kf-op" aria-hidden="true">${it.op}</span>` : `<div class="kf-card${it.hl ? " is-own" : ""}"><strong>${it.n}</strong><span>${it.d}</span></div>`).join("")}</div></section>`).join("")}</div></figure></div>`;
   }
   if (s.layout === "challenge") {
     const names = ["YAML files", "Schemas", "Parameters", "Pipeline definitions", "Documentation"];
@@ -525,7 +507,7 @@ function slideHTML(s) {
       transparency: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16c3.5-6 8-9 13-9s9.5 3 13 9c-3.5 6-8 9-13 9S6.5 22 3 16z" class="pi-line"/><circle cx="16" cy="16" r="4" class="pi-dot"/></svg>'
     };
     const cards = s.principles.map((p, i) => `<article class="p3-card">${p.tag ? `<span class="p3-tag">${p.tag}</span>` : p.img ? `<div class="p3-shot"><img src="${p.img}" alt="${p.alt}" loading="lazy"></div>` : s.plain ? "" : `<div class="p3-icon">${icons[p.icon]}</div>`}${p.tag || s.plain ? "" : `<small>0${i + 1}</small>`}<h3>${p.h}</h3>${p.sub ? `<p class="p3-sub">${p.sub}</p>` : ""}${p.p ? `<p>${p.p}</p>` : ""}${p.list ? `<ul class="p3-list">${p.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</article>`).join("");
-    return `<div class="ch-head"><h2>${s.title}</h2>${s.lead ? `<p class="ch-lead">${s.lead}</p>` : ""}</div><div class="p3-grid${s.principles.length === 2 ? " p3-n2" : s.principles.length === 4 ? " p3-n4" : ""}">${cards}</div>`;
+    return `<div class="ch-head"><h2>${s.title}</h2>${s.lead ? `<p class="ch-lead">${s.lead}</p>` : ""}</div><div class="p3-grid${s.principles.length === 2 ? " p3-n2" : s.principles.length === 4 ? " p3-n4" : ""}">${cards}</div>${s.banner ? `<p class="p3-banner">${s.banner}</p>` : ""}${s.strip ? `<div class="p3-strip">${s.strip.map((t, i) => `${i ? '<span class="p3-strip-arr" aria-hidden="true">&rarr;</span>' : ""}<figure><img src="${t.src}" alt="${t.alt}" loading="lazy" decoding="async"><figcaption>${t.cap}</figcaption></figure>`).join("")}</div>` : ""}`;
   }
   if (s.layout === "gallery" && s.compare) {
     const col = (c) => `<div class="cmp-col"><h3>${c.h}</h3>${c.media.map((m) => `<figure class="gal-fig"><div class="gal-img"><img src="${m.src}" alt="${m.alt}" loading="lazy" decoding="async"></div></figure>`).join("")}</div>`;
@@ -540,7 +522,15 @@ function slideHTML(s) {
     return `<h1 class="sec-h">${s.title}</h1>${pts}`;
   }
   if (s.layout === "compare") {
-    const pairs = s.pairs.map((p, i) => `<div class="cp-pair${i === 0 ? " on" : ""}" data-h="${p.h}" data-tl="${p.tl || s.left}" data-tr="${p.tr || s.right}"><figure><div class="cp-img"><img src="${p.l}" alt="${p.la}" loading="lazy"></div></figure><figure><div class="cp-img"><img src="${p.r}" alt="${p.ra}" loading="lazy"></div></figure></div>`).join("");
+    const fig = (src, alt) => `<figure><div class="cp-img"><img src="${src}" alt="${alt}" loading="lazy"></div></figure>`;
+    const pairs = s.pairs.map((p, i) => {
+      let inner;
+      if (p.annot) {
+        const list = p.annot.pins.map((q, n) => `<li><span class="an-n">${n + 1}</span><div><strong>${q.h}</strong><span>${q.p}</span></div></li>`).join("");
+        inner = `<figure class="cp-text"><p class="cp-lead">${p.annot.lead}</p><ol class="an-list">${list}</ol></figure><figure><div class="cp-img">${annotCrop(p.annot)}</div></figure>`;
+      } else inner = fig(p.l, p.la) + fig(p.r, p.ra);
+      return `<div class="cp-pair${i === 0 ? " on" : ""}" data-h="${p.h}" data-tl="${p.tl || s.left}" data-tr="${p.tr || s.right}">${inner}</div>`;
+    }).join("");
     return `<div class="cp" data-i="0"><div class="cp-tags"><span class="cp-tag cp-tl">${s.pairs[0].tl || s.left}</span><span class="cp-tag cp-tag-new cp-tr">${s.pairs[0].tr || s.right}</span></div>
       <div class="cp-stage">${pairs}</div>
       <div class="cp-bar"><span class="cp-title">${s.pairs[0].h}</span><div class="pt-nav"><button type="button" class="cp-btn" data-d="-1" aria-label="Previous comparison">&#8592;</button><span class="cp-count">1 / ${s.pairs.length}</span><button type="button" class="cp-btn" data-d="1" aria-label="Next comparison">&#8594;</button></div></div></div>`;
@@ -548,16 +538,33 @@ function slideHTML(s) {
   if (s.layout === "proto") {
     const steps = s.steps.map((st, i) => `<li><span class="pt-n">${i + 1}</span><div><strong>${st.h}</strong><span>${st.p}</span></div></li>`).join("");
     const imgs = s.shots.map((sh, i) => `<img src="${sh.src}" alt="${sh.alt}" data-cap="${sh.cap}" loading="lazy"${i === 0 ? ' class="on"' : ""}>`).join("");
-    return `<div class="ch-head"><h2>${s.title}</h2><p class="ch-lead">${s.lead}</p></div>
+    return `<div class="ch-head"><h2>${s.title}</h2>${s.lead ? `<p class="ch-lead">${s.lead}</p>` : ""}</div>
       <div class="pt-row"><ol class="pt-steps">${steps}</ol><figure class="pt-fig" data-i="0"><div class="pt-img">${imgs}</div>
       <div class="pt-bar"><figcaption>${s.shots[0].cap}</figcaption><div class="pt-nav"><button type="button" class="pt-btn" data-d="-1" aria-label="Previous screenshot">&#8592;</button><span class="pt-count">1 / ${s.shots.length}</span><button type="button" class="pt-btn" data-d="1" aria-label="Next screenshot">&#8594;</button></div></div></figure></div>`;
   }
+  if (s.layout === "walkthrough") {
+    const imgs = s.steps.map((st, i) => `<img src="${st.src}" alt="${st.alt}" loading="lazy"${i === 0 ? ' class="on"' : ""}>`).join("");
+    const btns = s.steps.map((st, i) => `<button type="button" class="wk-btn${i === 0 ? " on" : ""}" data-i="${i}" data-cap="${st.cap}">${st.label}</button>`).join("");
+    return `<div class="wk"><div class="wk-side"><div class="wk-btns" role="group" aria-label="Walkthrough steps">${btns}</div><p class="wk-cap">${s.steps[0].cap}</p></div><div class="wk-img">${imgs}</div></div>`;
+  }
+  if (s.layout === "walkscroll") {
+    const panes = s.steps.map((st, i) => `<div class="an-scrollwrap wks-pane${i === 0 ? " on" : ""}"><div class="an-scroller" tabindex="0" role="region" aria-label="${st.alt}. Scroll to explore."><div class="an-inner" style="aspect-ratio:${st.w}/${st.h}"><img src="${st.src}" alt="${st.alt}" decoding="async" draggable="false"></div></div><span class="an-hint" aria-hidden="true">Scroll to explore</span></div>`).join("");
+    const btns = s.steps.map((st, i) => `<button type="button" class="wk-btn${i === 0 ? " on" : ""}" data-i="${i}" data-cap="${st.cap}">${st.label}</button>`).join("");
+    return `<div class="wk"><div class="wk-side"><div class="wk-btns" role="group" aria-label="Screens">${btns}</div><p class="wk-cap">${s.steps[0].cap}</p></div><div class="wks-img">${panes}</div></div>`;
+  }
   if (s.layout === "environments") {
-    const figs = s.envs.map((e) => `<figure class="env-fig" style="flex:${e.ratio}"><div class="env-img"><img src="${e.src}" alt="${e.alt}" loading="lazy"></div><figcaption><strong>${e.h}</strong><span>${e.p}</span></figcaption></figure>`).join("");
+    const figs = s.envs.map((e) => (s.captionTop ? `<figure class="env-fig" style="flex:${e.ratio}"><figcaption><strong>${e.h}</strong><span>${e.p}</span></figcaption><div class="env-img"><img src="${e.src}" alt="${e.alt}" loading="lazy"></div></figure>` : `<figure class="env-fig" style="flex:${e.ratio}"><div class="env-img"><img src="${e.src}" alt="${e.alt}" loading="lazy"></div><figcaption><strong>${e.h}</strong><span>${e.p}</span></figcaption></figure>`)).join("");
     const cons = s.considered.map((c) => `<li>${c}</li>`).join("");
     return `${s.title ? `<div class="ch-head"><h2>${s.title}</h2><p class="ch-lead">${s.lead}</p></div>` : ""}
       <div class="env-row">${figs}</div>
       <div class="tr-cons"><p>What we explored</p><ul>${cons}</ul></div>`;
+  }
+  if (s.layout === "matrix") {
+    const lv = s.levels ? `<ol class="mx-levels">${s.levels.map((l, i) => `<li><span class="mx-n">${i + 1}</span><strong>${l.h}</strong><em>${l.p}</em></li>`).join("")}</ol>` : "";
+    const hc = s.humanCol;
+    const head = s.heads.map((c, i) => `<th scope="col"${i === hc ? ' class="mx-human"' : ""}>${c}</th>`).join("");
+    const body = s.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${c}</th>` : `<td${i === hc ? ' class="mx-human"' : ""}>${c}</td>`).join("")}</tr>`).join("");
+    return `<div class="ch-head"><h2>${s.title}</h2>${s.lead ? `<p class="ch-lead">${s.lead}</p>` : ""}</div>${lv}<div class="mx-wrap"><table class="mx-table">${s.widths ? `<colgroup>${s.widths.map((w) => `<col style="width:${w}">`).join("")}</colgroup>` : ""}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${s.foot ? `<p class="mx-foot">${s.foot}</p>` : ""}`;
   }
   if (s.layout === "tiers") {
     const cards = s.tiers.map((t, i) => `<article class="tr-card tr-${i + 1}"><span class="tr-n">${i + 1}</span><h3>${t.h}</h3><p>${t.p}</p><div class="tr-meter" aria-label="Control: agent ${t.agent}%, engineer ${100 - t.agent}%"><i style="width:${t.agent}%"></i></div></article>`).join("");
@@ -569,10 +576,10 @@ function slideHTML(s) {
   }
   if (s.layout === "flowcompare") {
     const lane = (l) => {
-      const steps = l.steps.map((st, i) => `<div class="fc-step ${st.who === "Agent" ? "is-agent" : "is-eng"}"><span class="fc-who">${st.who}</span><strong>${st.t}</strong>${st.s ? `<em>${st.s}</em>` : ""}</div>${i < l.steps.length - 1 ? '<i class="fc-arr"></i>' : ""}`).join("");
+      const steps = l.steps.map((st, i) => `<div class="fc-step ${st.who === "Agent" || st.hl ? "is-agent" : "is-eng"}"><span class="fc-who">${st.who}</span><strong>${st.t}</strong>${st.s ? `<em>${st.s}</em>` : ""}</div>${i < l.steps.length - 1 ? '<i class="fc-arr"></i>' : ""}`).join("");
       return `<section class="fc-lane fc-${l.kind}"><header><span class="ch-tag ${l.kind === "with" ? "ch-tag-after" : ""}">${l.h}</span><p>${l.sub}</p></header><div class="fc-row">${steps}<i class="fc-arr"></i><div class="fc-end"><strong>${l.end.t}</strong><em>${l.end.s}</em></div></div></section>`;
     };
-    return `<div class="ch-head"><h2>${s.title}</h2><p class="ch-lead">${s.lead}</p></div><div class="fc-lanes">${s.lanes.map(lane).join("")}</div><div class="fc-legend"><span class="fc-key fc-key-eng"></span>Engineer<span class="fc-key fc-key-ag"></span>Agent</div>`;
+    return `<div class="ch-head"><h2>${s.title}</h2>${s.lead ? `<p class="ch-lead">${s.lead}</p>` : ""}</div><div class="fc-lanes">${s.lanes.map(lane).join("")}</div>${s.noLegend ? "" : `<div class="fc-legend"><span class="fc-key fc-key-eng"></span>${(s.legend || ["Engineer", "Agent"])[0]}<span class="fc-key fc-key-ag"></span>${(s.legend || ["Engineer", "Agent"])[1]}</div>`}`;
   }
   if (s.layout === "principles") {
     const cols = s.principles.map((p, i) => `<div class="pr"><small>0${i + 1}</small><h3>${p.h}</h3><p class="sub">${p.sub}</p><p>${p.p}</p></div>`).join("");
@@ -589,7 +596,23 @@ function slideHTML(s) {
   }
   if (s.layout === "detail") {
     const secs = s.sections.map((x) => `<div class="dsec"><h3>${x.h}</h3><p>${x.p}</p></div>`).join("");
-    return `<div class="copy"><h2 class="dtitle">${s.title}</h2><p class="dlead">${s.lead}</p>${secs}</div>${mediaHTML(s.media)}`;
+    const dmeta = s.meta ? `<dl class="th-meta">${s.meta.map((m) => `<div><dt>${m.k}</dt><dd>${m.v}</dd></div>`).join("")}</dl>` : "";
+    return `<div class="copy${s.meta ? " dmeta" : ""}"><div class="dhead">${s.kicker ? `<p class="dkicker">${s.kicker}</p>` : ""}<h2 class="dtitle">${s.title}</h2></div><p class="dlead">${s.lead}</p>${secs}${dmeta}</div>${s.flow ? flowHTML(s.flow) : mediaHTML(s.media)}`;
+  }
+  if (s.layout === "clickthru") {
+    const scr = s.screens.map((sc, i) => {
+      const h = sc.hot;
+      const hot = h ? `<button type="button" class="ct-hot" data-to="${h.to}" aria-label="${h.label}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%"></button>` : "";
+      let sv = "";
+      (Array.isArray(sc.scroll) ? sc.scroll : sc.scroll ? [sc.scroll] : []).forEach((v) => {
+        const sh = v.hot;
+        const shot = sh ? `<button type="button" class="ct-hot" data-to="${sh.to}" aria-label="${sh.label}" style="left:${sh.x}%;top:${sh.y}%;width:${sh.w}%;height:${sh.h}%"></button>` : "";
+        sv += `<div class="ct-sv" tabindex="0" aria-label="${v.label || "Scroll to see more."}" style="left:${v.x}%;top:${v.y}%;width:${v.w}%;height:${v.h}%"><div class="ct-in"><img src="${v.src}" alt="${v.alt || ""}" decoding="async">${shot}</div></div>`;
+      });
+      return `<div class="ct-scr${i === 0 ? " on" : ""}"${sc.auto ? ` data-auto="${sc.auto.to}" data-ms="${sc.auto.ms}"` : ""}><img src="${sc.src}" alt="${sc.alt}" decoding="async">${sv}${hot}</div>`;
+    }).join("");
+    const first = s.screens[0];
+    return `<div class="visual n1"><figure class="shot"><div class="frame ct-frame ct-preview"><div class="ct-scr on"><img src="${first.src}" alt="${first.alt}" loading="eager" decoding="async"></div><button type="button" class="ct-open" aria-label="Open the interactive prototype full screen"></button><button type="button" class="ct-open ct-enlarge" aria-label="Enlarge to full screen" title="Enlarge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><template class="ct-tpl">${scr}</template></figure></div>`;
   }
   if (s.layout === "shots") return mediaHTML(s.media);
   if (s.layout === "figma") {
@@ -632,7 +655,8 @@ function slideHTML(s) {
     return `<div class="head">${headHTML(s)}</div><div class="cs-cols">${cols}</div>`;
   }
   if (s.layout === "stack") {
-    return `<div class="head">${headHTML(s)}</div>${mediaHTML(s.media)}`;
+    const badges = s.badges ? `<ol class="badges">${s.badges.map((b, i) => `<li><span>${i + 1}</span>${b}</li>`).join("")}</ol>` : "";
+    return `<div class="head">${headHTML(s)}${badges}</div>${mediaHTML(s.media)}`;
   }
   return `${headHTML(s)}${body}${stats}`;
 }
@@ -640,17 +664,23 @@ function slideHTML(s) {
 function introHTML() {
   const items = PROJECTS.map(
     (p) => `<li><button class="project" type="button" data-project="${p.key}">
-      <span class="when">${p.when}</span>
-      <span class="org">${p.org}</span><span class="name">${p.name}</span>
+      <span class="org">${p.org}</span>
+      <span class="when">${p.when}</span><span class="name">${p.name}</span>
       <span class="what">${p.what}</span><span class="go">View case study &rarr;</span></button></li>`
   ).join("");
   return `<div class="intro-left">
       <h1>Hi, I&rsquo;m <strong>Ashwini</strong></h1>
-      <p class="sub">Product Designer</p>
+      <p class="sub">Lead Product Designer</p>
     </div>
     <div class="intro-right">
       <ol class="timeline">${items}</ol>
     </div>`;
+}
+
+/* Outcome-led slides (presentation-outcome.js) are added after the PhysicsX project's own slides,
+   and keep their own look: the body gets the "outcome" class only while one of them is on screen. */
+if (window.OUTCOME_SLIDES && !window.PROJECTS_OVERRIDE) {
+  PROJECTS.find((p) => p.key === "physicsx").slides.push(...window.OUTCOME_SLIDES.map((s) => ({ ...s, look: "outcome" })));
 }
 
 /* build every slide once */
@@ -668,7 +698,7 @@ function addSlide(html, cls, project, index, label, crumb) {
 addSlide(introHTML(), "intro", null, 0, "Introduction and project list");
 PROJECTS.forEach((p) => {
   p.slides.forEach((s, i) => {
-    addSlide(slideHTML(s), `${s.layout}${s.cols ? " cols" : ""}${s.pan || s.tall ? " scrolls" : ""}${s.compact ? " compact" : ""}${s.wide ? " wide" : ""}${s.five ? " five" : ""}`, p.key, i, `${p.org}, slide ${i + 1} of ${p.slides.length}`, s.crumb);
+    addSlide(slideHTML(s), `${s.layout}${s.layout === "clickthru" ? " shots" : ""}${s.cols ? " cols" : ""}${s.pan || s.tall ? " scrolls" : ""}${s.compact ? " compact" : ""}${s.wide ? " wide" : ""}${s.five ? " five" : ""}${s.side ? " side" : ""}${s.topbar ? " topbar" : ""}${s.tallCards ? " tallcards" : ""}`, p.key, i, `${p.org}, slide ${i + 1} of ${p.slides.length}`, s.crumb);
   });
 });
 
@@ -696,6 +726,10 @@ function show(project, index, push = true) {
   slides.forEach((x) => x.el.classList.toggle("is-active", x === target));
   const intro = current.project === null;
   document.body.classList.toggle("is-intro", intro);
+  if (window.OUTCOME_SLIDES && !window.PROJECTS_OVERRIDE) {
+    const sd = intro ? null : PROJECTS.find((x) => x.key === current.project).slides[current.index];
+    document.body.classList.toggle("outcome", !!(sd && sd.look === "outcome"));
+  }
 
   if (intro) {
     where.textContent = "Case study presentation";
@@ -708,6 +742,12 @@ function show(project, index, push = true) {
     const p = PROJECTS.find((x) => x.key === current.project);
     const n = p.slides.length;
     where.textContent = clean(p.org);
+    if (document.body.classList.contains("outcome")) {
+      const num = document.createElement("span");
+      num.className = "deck-num";
+      num.textContent = `${current.index + 1} / ${n}`;
+      where.append(num);
+    }
     const parts = target.crumb || [];
     crumbs.innerHTML = parts.map((c, i) => `<li${i === parts.length - 1 ? ' aria-current="page"' : ""}>${c}</li>`).join("");
     progress.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" class="${i < current.index ? "done" : i === current.index ? "now" : ""}" data-i="${i}" aria-label="Go to slide ${i + 1} of ${n}"${i === current.index ? ' aria-current="step"' : ""}></button>`).join("");
@@ -739,12 +779,12 @@ function closeZoom() { zoom.hidden = true; zoomImg.removeAttribute("src"); }
 /* events */
 nextBtn.addEventListener("click", next);
 prevBtn.addEventListener("click", prev);
-document.querySelector("[data-home]").addEventListener("click", () => show(null, 0));
+document.querySelector("[data-home]").addEventListener("click", () => (window.DECK_HOME ? (location.href = window.DECK_HOME) : show(null, 0)));
 deck.addEventListener("click", (e) => {
   const card = e.target.closest("[data-project]");
   if (card) return show(card.dataset.project, 0);
-  const img = e.target.closest(".shot img, .figma-wrap img, .gal-img img, .fig-scroll:not(.pan) img, .dg-scroll img");
-  if (img) { zoomImg.src = img.src; zoomImg.alt = img.alt; zoom.hidden = false; zoom.querySelector("button").focus(); }
+  const img = e.target.closest(".shot img, .th-viz img, .kf-tool, .an-crop img, .figma-wrap img, .gal-img img, .fig-scroll:not(.pan) img, .dg-scroll img");
+  if (img && !img.closest(".ct-frame")) { zoomImg.src = img.src; zoomImg.alt = img.alt; zoom.hidden = false; zoom.querySelector("button").focus(); }
 });
 zoom.addEventListener("click", closeZoom);
 
@@ -773,10 +813,25 @@ function fromHash() {
   if (PROJECTS.some((p) => p.key === key)) {
     const i = Math.min(Math.max((parseInt(num, 10) || 1) - 1, 0), countOf(key) - 1);
     show(key, i, false);
-  } else show(null, 0, false);
+  } else if (window.DECK_START) show(window.DECK_START, 0, false);
+  else show(null, 0, false);
 }
 window.addEventListener("hashchange", fromHash);
 fromHash();
+
+/* hide the "Scroll to explore" cue once the screen has been scrolled */
+document.addEventListener("scroll", (e) => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains("an-scroller")) t.parentNode.classList.toggle("scrolled", t.scrollTop > 12);
+}, true);
+
+/* no "Scroll to explore" cue on a screen that already fits its frame */
+if (window.ResizeObserver) deck.querySelectorAll(".an-scrollwrap").forEach((w) => {
+  const sc = w.querySelector(".an-scroller");
+  const upd = () => w.classList.toggle("noscroll", sc.scrollHeight <= sc.clientHeight + 2);
+  const ro = new ResizeObserver(upd);
+  ro.observe(sc); ro.observe(sc.firstElementChild);
+});
 
 /* drag to pan the wide journey map */
 deck.querySelectorAll(".pan").forEach((el) => {
@@ -799,7 +854,75 @@ document.addEventListener("click", (e) => {
   fig.querySelector(".pt-count").textContent = `${i + 1} / ${imgs.length}`;
 });
 
+function openProto(html) {
+  closeProto(true);
+  const o = document.createElement("div");
+  o.className = "ct-full";
+  o.setAttribute("role", "dialog");
+  o.setAttribute("aria-modal", "true");
+  o.setAttribute("aria-label", "Interactive prototype");
+  const crumbs = document.getElementById("deck-crumbs"), where = document.getElementById("deck-where"), prog = document.getElementById("deck-progress");
+  const dots = prog ? [...prog.children].map((b) => `<i class="${b.className}"></i>`).join("") : "";
+  const chev = (d) => `<svg viewBox="0 0 24 48" width="14" height="28" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  o.innerHTML = `<div class="ct-top"><span class="ct-home">&larr; Projects</span><ol class="deck-crumbs">${crumbs ? crumbs.innerHTML : ""}</ol><p class="deck-where">${where ? where.innerHTML : ""}</p><button type="button" class="ct-close" aria-label="Close prototype">&times;</button></div><div class="frame ct-frame">${html}</div><div class="ct-bot"><button type="button" class="ct-nav" data-dir="prev" aria-label="Previous slide">${chev("M20 2 4 24l16 22")}</button><div class="ct-dots" aria-hidden="true">${dots}</div><button type="button" class="ct-nav" data-dir="next" aria-label="Next slide">${chev("M4 2l16 22L4 46")}</button></div>`;
+  document.body.appendChild(o);
+  o.querySelector(".ct-close").focus();
+  try { if (!document.fullscreenElement) { const r = document.documentElement.requestFullscreen({ navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); } } catch (err) {}
+}
+let ctTimer = null;
+function ctShow(fr, to) {
+  clearTimeout(ctTimer);
+  const list = [...fr.querySelectorAll(".ct-scr")];
+  list.forEach((x, k) => x.classList.toggle("on", k === to));
+  const cur = list[to];
+  if (cur && cur.dataset.auto) {
+    ctTimer = setTimeout(() => { if (cur.classList.contains("on") && document.body.contains(cur)) ctShow(fr, Number(cur.dataset.auto)); }, Number(cur.dataset.ms) || 1500);
+  }
+}
+function closeProto(keepFs) {
+  clearTimeout(ctTimer);
+  document.querySelectorAll(".ct-full").forEach((x) => x.remove());
+  if (!keepFs && document.fullscreenElement) { try { const r = document.exitFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {} }
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) closeProto(); });
+document.addEventListener("keydown", (e) => {
+  if (!document.querySelector(".ct-full")) return;
+  e.stopImmediatePropagation();
+  if (e.key === "Escape") closeProto();
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    const scr = [...document.querySelectorAll(".ct-full .ct-scr")];
+    const cur = scr.findIndex((x) => x.classList.contains("on"));
+    const nxt = Math.max(0, Math.min(scr.length - 1, cur + (e.key === "ArrowRight" ? 1 : -1)));
+    if (nxt !== cur) ctShow(scr[0].closest(".ct-frame"), nxt);
+    e.preventDefault();
+  }
+}, true);
+
 document.addEventListener("click", (e) => {
+  if (e.target.closest(".ct-open")) { openProto(e.target.closest("figure").querySelector(".ct-tpl").innerHTML); return; }
+  if (e.target.closest(".ct-close")) { closeProto(); return; }
+  { const nb = e.target.closest(".ct-nav"); if (nb) {
+    /* stay enlarged: keep the browser in full screen, and reopen the prototype if the next slide has one */
+    closeProto(true);
+    const t = document.querySelector(nb.dataset.dir === "prev" ? ".deck-prev" : ".deck-next"); if (t) t.click();
+    setTimeout(() => { const en = [...document.querySelectorAll(".ct-preview .ct-enlarge")].find((x) => x.offsetParent); if (en) en.click(); }, 500);
+    return; } }
+  const ctb = e.target.closest(".ct-hot");
+  if (ctb) {
+    const fr = ctb.closest(".ct-frame");
+    const to = Number(ctb.dataset.to);
+    ctShow(fr, to);
+    return;
+  }
+  const wk = e.target.closest(".wk-btn");
+  if (wk) {
+    const root = wk.closest(".wk");
+    root.querySelectorAll(".wk-btn").forEach((x) => x.classList.toggle("on", x === wk));
+    root.querySelectorAll(".wk-img img").forEach((im, k) => im.classList.toggle("on", k === Number(wk.dataset.i)));
+    root.querySelectorAll(".wks-pane").forEach((x, k) => x.classList.toggle("on", k === Number(wk.dataset.i)));
+    root.querySelector(".wk-cap").textContent = wk.dataset.cap;
+    return;
+  }
   const vm = e.target.closest(".vm-btn");
   if (vm) {
     const v = vm.closest(".shot").querySelector("video");
@@ -808,6 +931,16 @@ document.addEventListener("click", (e) => {
     const go = () => { v.currentTime = t; v.play().catch(() => {}); };
     if (v.readyState >= 1) go(); else v.addEventListener("loadedmetadata", go, { once: true });
     vm.closest(".vmarks").querySelectorAll(".vm-btn").forEach((x) => x.classList.toggle("on", x === vm));
+    return;
+  }
+  const ab = e.target.closest(".ac-btn");
+  if (ab) {
+    const ac = ab.closest(".ac");
+    const pgs = ac.querySelectorAll(".ac-page");
+    const n = (Number(ac.dataset.i) + Number(ab.dataset.d) + pgs.length) % pgs.length;
+    ac.dataset.i = n;
+    pgs.forEach((p, k) => p.classList.toggle("on", k === n));
+    ac.querySelector(".ac-count").textContent = `${n + 1} / ${pgs.length}`;
     return;
   }
   const btn = e.target.closest(".cp-btn");
@@ -822,3 +955,16 @@ document.addEventListener("click", (e) => {
   cp.querySelector(".cp-tr").textContent = pairs[i].dataset.tr;
   cp.querySelector(".cp-count").textContent = `${i + 1} / ${pairs.length}`;
 });
+
+/* landing screen: enlarge to full screen, like the prototype */
+(() => {
+  const b = document.getElementById("deck-fs");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    try {
+      if (document.fullscreenElement) { const r = document.exitFullscreen(); if (r && r.catch) r.catch(() => {}); }
+      else { const r = document.documentElement.requestFullscreen({ navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); }
+    } catch (err) {}
+  });
+  document.addEventListener("fullscreenchange", () => document.body.classList.toggle("is-fs", !!document.fullscreenElement));
+})();
