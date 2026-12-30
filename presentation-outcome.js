@@ -106,32 +106,6 @@
           ],
           considered: ["The risk and consequences of the agent getting it wrong", "Confidence grounded in evidence, not tone", "Explaining what it will change, why, and where it is unsure", "Undo for anything it does alone", "Levels that shift as the agent proves reliable"] },
 
-        { layout: "annotcar", crumb: ["Configuration Agent", "Trust architecture"],
-          pages: [
-            { title: "Designing for uncertainty: explicit decision cards and inspectable plans",
-              lead: "The agent inspects existing work first and states explicitly what it will never change or run without approval.",
-              src: PX + "trust-plan.png", alt: "The agent panel in the prototype: a plan of three steps with states and timings, one marked Uncertain",
-              w: 2914, h: 1664, crop: { x0: 0.715, y0: 0.1, x1: 0.97, y1: 0.95 }, start: 0,
-              pins: [
-                { x: 0.85, y: 0.18, h: "Live execution state tracking", p: "Every step displays an explicit state (Done, Uncertain, Failed, Pending) and timing, so users never guess what the agent is doing." }
-              ] },
-            { title: "Designing for uncertainty: explicit decision cards and inspectable plans",
-              lead: "When the data cannot settle it, the agent asks.",
-              src: PX + "trust-decision.png", alt: "A decision card for run-099: the evidence, Keep or Drop options, the agent's recommendation, Confirm and Postpone",
-              w: 2920, h: 1658, crop: { x0: 0.715, y0: 0.2, x1: 0.97, y1: 0.95 }, start: 1,
-              pins: [
-                { x: 0.727, y: 0.6, h: "Ambiguity decision cards", p: "With clamped data (run-099 at the 0.2 &deg;C floor), the agent explains the evidence, shows downstream impact (119 of 120 runs), recommends an option, and waits for Confirm or Postpone." }
-              ] },
-            { title: "Designing for uncertainty: explicit decision cards and inspectable plans",
-              lead: "Nothing is written until the engineer decides, and every change leaves a receipt.",
-              src: PX + "trust-plan.png", alt: "A proposed change card listing which steps stay unchanged, with Reject and Approve buttons",
-              w: 2914, h: 1664, crop: { x0: 0.715, y0: 0.1, x1: 0.97, y1: 0.95 }, start: 2,
-              pins: [
-                { x: 0.944, y: 0.55, h: "Explicit change boundaries and position-exact diffs", p: "Proposals highlight untouched user steps (&ldquo;From you. Unchanged.&rdquo;) and show exact layer insertions with rationale. A live sample preview lets users compare before and after on one run before touching the full dataset." },
-                { x: 0.852, y: 0.77, h: "Approval, receipt and undo", p: "Reject, Edit or Approve. Every applied change logs an auditable receipt (&ldquo;Added 3 layers. Nothing has run.&rdquo;) with one-click Undo." }
-              ] }
-          ] },
-
         { layout: "proto", crumb: ["Configuration Agent", "Design engineering"],
           title: "Making the experience real",
           steps: [
